@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eatopia - Ngon từ cái nhìn đầu tiên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./web/css/Gioithieu.css" />
+  <link rel="stylesheet" href="./web/css/site-ui.css">
+  <script defer src="./web/java/site-ui.js"></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-socials">
+        <a href="#lien-he" aria-label="Facebook">f</a>
+        <a href="#lien-he" aria-label="Instagram">◎</a>
+        <a href="#lien-he" aria-label="Email">✉</a>
+      </div>
+      <div class="topbar-meta">
+        <span>📍 TP Vinh</span>
+        <span>✉ lienlaplanhxinhlunglinh@gmail.com</span>
+        <span>📞 0326865593</span>
+        <span>🕒 07:00–22:00</span>
+      </div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge"><img src="./web/img/loga_eatopia_navbar.png" alt="Eatopia"></span>
+        <span class="brand-text">
+          <strong>Eatopia</strong>
+          <small>Ngon từ cái nhìn đầu tiên</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">TRANG CHỦ</a>
+        <details class="nav-dropdown">
+          <summary class="nav-link">THỰC ĐƠN <i class="bi bi-chevron-down"></i></summary>
+          <ul class="nav-dropdown-menu">
+            <li class="nav-submenu"><details>
+              <summary>Món ăn ba miền <span>›</span></summary>
+              <ul class="nav-submenu-list">
+                <li><a href="menu.html?category=all#menu">Tất cả món ăn</a></li>
+                <li><a href="menu.html?category=north#menu">Ẩm thực Miền Bắc</a></li>
+                <li><a href="menu.html?category=central#menu">Ẩm thực Miền Trung</a></li>
+                <li><a href="menu.html?category=south#menu">Ẩm thực Miền Nam</a></li>
+              </ul>
+            </details></li>
+            <li class="nav-dropdown-divider"></li>
+            <li><a href="menu.html?category=drink#fresh">Đồ uống</a></li>
+            <li><a href="menu.html?category=cake#fresh">Bánh ngọt</a></li>
+          </ul>
+        </details>
+        <a href="blog.html">BLOG</a>
+        <a href="Gioithieu.html" class="active" aria-current="page">GIỚI THIỆU</a>
+        <a href="lienHe.html">LIÊN HỆ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="eatopia-booking" data-eatopia-booking aria-haspopup="dialog"><span aria-hidden="true">📅</span> Đặt bàn</button>
+        <button type="button" class="btn-account" id="accountBtn">
+          <span class="avatar-mini">NT</span>
+          <span>Tài khoản</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <section class="hero" id="top">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1>Hương vị ký ức</h1>
+      <p class="breadcrumb">
+        <span>Trang chủ</span>
+        <span class="sep">/</span>
+        <span class="current">Giới thiệu</span>
+      </p>
+    </div>
+  </section>
+  <section class="story" data-eatopia-reveal id="story">
+    <div class="container story-grid">
+      <div class="story-image">
+        <img src="./web/img/restaurant .jpg" alt="Eatopia Together" />
+      </div>
+
+      <div class="story-content">
+        <h2>Câu Chuyện Của Chúng Tôi</h2>
+        <blockquote class="quote-box">
+          “Eatopia được sinh ra từ niềm đam mê, những công thức gia truyền và khát khao mang văn hoá ẩm thực Việt Nam vươn xa.”
+        </blockquote>
+        <p>
+          Mỗi món ăn tại Eatopia không chỉ là hương vị, mà là một câu chuyện. Đó là ký ức về những bữa cơm gia đình ấm áp, là tiếng cười nói bên mâm cơm chiều, và là sự tỉ mỉ của người bà, người mẹ trong từng công đoạn chế biến. Chúng tôi muốn tái hiện lại trọn vẹn không gian ấy giữa lòng thành phố hiện đại.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="commitments" data-eatopia-reveal>
+    <div class="container">
+      <h2 class="section-heading">Cam Kết Từ Trái Tim</h2>
+      <p class="section-sub">Ba trụ cột tạo nên uy tín và hương vị của Eatopia</p>
+
+      <div class="commitments-grid">
+        <article class="commit-card commit-card--fresh">
+          <div class="commit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 3.5c.8 6.1-1.4 12-7.1 13.3a5.5 5.5 0 0 1-6.8-4.4C5.1 7 11.4 5.7 15 5.1c1.7-.3 3.4-.7 4.8-1.6ZM4 20c2-4.3 5.8-7.8 10.3-9.3"/></svg></div>
+          <h3>Nguyên Liệu Tươi Sạch</h3>
+          <p>
+            Chúng tôi tuyển chọn khắt khe từ các nông trại uy tín. Chỉ những nguyên liệu tươi ngon nhất mới được phép bước vào gian bếp của Eatopia.
+          </p>
+        </article>
+
+        <article class="commit-card">
+          <div class="commit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18a9 9 0 0 1-18 0ZM8 21h8M8 9c-2-1.7 2-3 0-5m4 5c-2-1.7 2-3 0-5m4 5c-2-1.7 2-3 0-5"/></svg></div>
+          <h3>Công Thức Gia Truyền</h3>
+          <p>
+            Giữ gìn trọn vẹn hương vị truyền thống. Nước dùng được ninh hầm hơn 12 tiếng để đạt độ ngọt thanh tự nhiên mà không lạm dụng gia vị.
+          </p>
+        </article>
+
+        <article class="commit-card commit-card--quality">
+          <div class="commit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c2.2 1.7 4.7 2.6 8 3v5c0 5-3.6 8.7-8 10-4.4-1.3-8-5-8-10V6c3.3-.4 5.8-1.3 8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg></div>
+          <h3>Chất Lượng Vượt Trội</h3>
+          <p>
+            Quy trình chế biến đảm bảo vệ sinh an toàn thực phẩm nghiêm ngặt, mang đến sự an tâm tuyệt đối cho sức khỏe của thực khách.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-features" data-eatopia-reveal id="features">
+    <div class="container dark-grid">
+      <article class="dark-card">
+        <div class="dark-card-media">
+          <img src="./web/img/image.png" alt="Khắt khe nguyên liệu" />
+        </div>
+        <h3>KHẮT KHE NGUYÊN LIỆU</h3>
+        <p>
+          Từ xương bò, chân giò cho đến các loại rau thơm đều tươi mới mỗi ngày. Chúng tôi tin vào sự tử tế.
+        </p>
+      </article>
+
+      <article class="dark-card">
+        <div class="dark-card-media">
+          <img src="./web/img/image2.png" alt="Tinh tế công đoạn" />
+        </div>
+        <h3>TINH TẾ CÔNG ĐOẠN</h3>
+        <p>
+          Sợi bún mềm dai, nước dùng trong veo. Đó là kết quả của sự kiên nhẫn và tôn chỉ không đi tắt.
+        </p>
+      </article>
+    </div>
+  </section>
+  <section class="space-banner" data-eatopia-reveal>
+    <div class="space-overlay"></div>
+    <div class="container space-content">
+      <h2>Không Gian Ấm Cúng, Trải<br />Nghiệm Thăng Hoa</h2>
+      <p>
+        Ánh đèn vàng dịu nhẹ, bàn ghế gỗ mộc mạc và hương thơm thảo mộc tinh tế...<br />
+        Tất cả tạo nên một chốn dừng chân khó quên.
+      </p>
+      <div class="space-actions">
+        <a href="menu.html" class="btn-orange">XEM THỰC ĐƠN</a>
+        <button type="button" class="btn-ghost" data-eatopia-booking aria-haspopup="dialog">ĐẶT BÀN NGAY</button>
+      </div>
+    </div>
+  </section>
+  <footer id="lien-he" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>EATOPIA TOGETHER</h5>
+          <p>Nơi mà hương vị truyền thống hòa quyện cùng sự tinh tế trong ẩm thực hiện đại. Tại đây, chúng tôi tự hào mang đến cho quý khách những trải nghiệm ẩm thực độc đáo và đáng nhớ nhất.</p>
+        </div>
+        <div class="footer-col">
+          <h5>ĐỊA CHỈ</h5>
+          <p><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> 182 Lê Duẩn, TP. Vinh, Nghệ An</p>
+          <p><i class="bi bi-telephone-fill" aria-hidden="true"></i> Hotline: <a href="tel:0326865593">0326865593</a></p>
+          <p><i class="bi bi-envelope-fill" aria-hidden="true"></i> Email: <a href="mailto:lienlaplanhxinhlunglinh@gmail.com">lienlaplanhxinhlunglinh@gmail.com</a></p>
+        </div>
+        <div class="footer-col footer-image-col">
+          <img src="./web/img/restaurant .jpg" alt="Nhà hàng Eatopia Together" class="footer-img" />
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./web/java/Gioithieu.js"></script>
+</body>
+</html>

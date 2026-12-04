@@ -1,0 +1,817 @@
+/* EATOPIA — một file CSS thống nhất, Bootstrap 5 làm nền.
+   Các kích thước desktop dựa trên artboard 1440px của thiết kế Figma. */
+:root{
+  --sky:#89ceda; --ink:#271d1a; --muted:#79665b; --cream:#f9efe7;
+  --peach:#ffe3e3; --tangerine:#f47a2e; --gold:#ffb24d;
+  --brick:#ad2042; --cocoa:#563321; --footer:#af7154;
+  --shadow:0 4px 13px rgb(48 29 16 / 13%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Be Vietnam Pro',Arial,sans-serif;color:var(--ink);font-size:14px;line-height:1.55;min-width:320px;overflow-x:hidden}
+button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none}img{max-width:100%}
+:focus-visible{outline:3px solid #187ac7!important;outline-offset:3px}
+.container-xxl{max-width:1440px}
+.skip-link{position:absolute;z-index:3000;top:0;left:12px;background:#fff;color:#111;padding:8px 13px;transform:translateY(-200%)}.skip-link:focus{transform:translateY(0)}
+
+/* 01 · topbar & navbar */
+.topbar{height:49px;background:#0b1112;color:white;font-size:12px}
+.topbar>.container-xxl{height:100%;padding-inline:26px}
+.topbar-social,.topbar-details{display:flex;gap:15px;align-items:center}
+.topbar-details{gap:32px!important}.topbar a,.topbar i{color:white}.topbar a:hover{color:#ffc37b}
+.site-header{position:relative;z-index:30;background:var(--sky)}
+.site-header .navbar{min-height:64px;padding:10px 25px}
+.brand{color:#1c2727;flex-shrink:0}
+.brand-mark{width:38px;height:38px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:#20282b;color:white;font:800 20px/1 Georgia,serif}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.brand-words{display:flex;flex-direction:column;line-height:1.06}
+.brand-words strong{font:700 20px/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.3px}
+.brand-words small{font-size:10.8px;opacity:.8;white-space:nowrap;margin-top:2px}
+.navbar-nav{gap:15px!important}.nav-link{color:#16272c!important;font-size:12.8px;font-weight:600;letter-spacing:.3px;padding:8px 12px!important;white-space:nowrap}
+.nav-link:hover,.nav-link:focus-visible{color:#ae3e20!important}
+.nav-actions{gap:13px!important}
+.btn-book{display:inline-flex;align-items:center;justify-content:center;min-width:96px;min-height:34px;background:#fb6e33;color:white;border:0;border-radius:6px;padding:6px 12px;font-size:12.8px;font-weight:600;line-height:1.15;white-space:nowrap}
+.btn-book:hover{background:#db521c;color:white}
+.btn-account{display:inline-flex;align-items:center;gap:5px;min-width:96px;min-height:34px;border:0;background:#c1e1e9;color:#182528;border-radius:28px;font-size:12.8px;font-weight:600;padding:4px 10px 4px 4px;white-space:nowrap}
+.avatar{display:inline-grid;place-items:center;margin-right:0;width:26px;height:26px;color:#fff;background:#1e292d;border-radius:50%;font-size:11px;font-weight:700}
+.navbar-toggler{box-shadow:none!important}
+.menu-dropdown{padding:9px;min-width:205px;border:0;border-radius:11px;background:#fff9f4;box-shadow:0 9px 30px #24120c30}
+.menu-dropdown .dropdown-item{font-size:12px;font-weight:600;color:#513323;padding:10px 12px;border-radius:6px}
+.menu-dropdown .dropdown-item:hover,.menu-dropdown .dropdown-item:focus{background:#fae4d3;color:#8f3c17}
+.dropdown-submenu{position:relative}.submenu-toggle{width:100%;display:flex;align-items:center;justify-content:space-between}
+.submenu-toggle::after{transform:rotate(-90deg)}
+.submenu-list{display:none;position:absolute;top:-8px;left:100%;min-width:210px;padding:8px;background:#fff9f4;border-radius:10px;box-shadow:0 9px 30px #24120c30}
+.dropdown-submenu.show>.submenu-list,.dropdown-submenu:hover>.submenu-list,.dropdown-submenu:focus-within>.submenu-list{display:block}
+
+/* 02 · hero từ bản Figma */
+.hero-shell{position:relative;display:flex;justify-content:center;background:#fff}
+.hero-frame{position:relative;width:100%;aspect-ratio:1220/640;overflow:hidden;background:#1e1712}
+.hero-artwork{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.hero-artwork.active{opacity:1}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 150px;text-align:center;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.82)}
+.hero-copy::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,15,8,.3),rgba(30,15,8,.08),rgba(30,15,8,.3));z-index:-1}
+.hero-handwriting{margin:0 0 4px;font:700 clamp(23px,3vw,42px)/1.15 'Dancing Script','Charm',cursive;color:#f4d8ae}
+.hero-copy h1{margin:0;font:800 clamp(44px,7vw,82px)/1 'Playfair Display',Georgia,serif;letter-spacing:3px;color:#fff}
+.hero-description{max-width:650px;margin:18px 0 16px;font-size:clamp(12px,1.35vw,17px);line-height:1.65;color:#fff}
+.hero-breadcrumb{display:inline-flex;align-items:center;gap:12px;padding:8px 22px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:rgba(20,20,20,.48);font-size:12px;backdrop-filter:blur(4px);text-shadow:none}
+.hero-breadcrumb strong{color:#ffbd72}
+.hero-arrow{position:absolute;right:max(calc((100vw - 1440px)/2 + 51px),4.1%);top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#707070;color:white;display:grid;place-items:center;z-index:2}
+.hero-arrow:hover{background:var(--tangerine)}
+.hero-indicators{position:absolute;bottom:18px;left:50%;z-index:2;display:flex;gap:8px;transform:translateX(-50%)}
+.hero-indicator{width:9px;height:9px;padding:0;border:1px solid #fff;border-radius:50%;background:#ffffff80;transition:width .2s,background .2s}
+.hero-indicator.active{width:25px;border-radius:9px;background:#fff}
+@media (prefers-reduced-motion:reduce){.hero-artwork{transition:none}}
+
+/* 03 · khu vực menu */
+.menu-section{background:var(--cream);padding-bottom:34px;scroll-margin-top:80px}
+.menu-section>.container-xxl{padding-inline:12px}
+.categories-bar{min-height:94px;padding:17px 40px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.category-chip{border:1px solid #e79b43;border-radius:25px;background:linear-gradient(#ffc26d,#ffab40);color:#432a1c;box-shadow:0 3px 6px #69380d18;min-width:128px;padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;gap:18px;font-size:12px;font-weight:700;transition:transform .15s,background .15s}
+.category-chip i{font-size:18px}.category-chip:hover{transform:translateY(-2px)}.category-chip.active{background:#f58232;color:#fff;border-color:#f58232}
+.menu-search-row{min-height:91px;padding:10px 158px;display:flex;align-items:center;border-bottom:1px solid #e7d6c8}
+.search-form{display:flex;align-items:center;gap:18px}.search-icon{font-size:31px;line-height:1}
+.search-field{width:435px;height:41px;display:flex;align-items:center;overflow:hidden;background:white;border:1px solid #decec3;border-radius:27px;box-shadow:0 3px 6px #3e2b1614}
+.search-field input{border:0;min-width:0;flex:1;padding:0 15px;height:100%;outline:none;font-size:12px;background:white}
+.search-field button{height:100%;width:44px;flex:0 0 44px;border:0;background:#b32344;color:white;font-size:16px}
+.search-field button:hover{background:#8c1834}
+.menu-sort-row{min-height:111px;padding:8px 18px 8px 30.5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.sort-inline{display:flex;align-items:center;gap:14px}.sort-label{font-weight:600;font-size:11px;white-space:nowrap}
+.sort-select{width:180px;height:44px;font-size:12px;background-color:#f6dec5;border:1px solid #efdabf;border-radius:24px;padding-inline:16px;box-shadow:0 2px 3px #35241512}
+.cart-toolbar-button{display:flex;align-items:center;justify-content:space-around;gap:28px;border:0;border-radius:17px;background:#ffb14d;min-width:271px;height:72px;padding:9px 25px}
+.cart-toolbar-button:hover{background:#ffa235}
+.cart-tool-icon{position:relative;display:inline-grid;line-height:1;font-size:40px;color:#2b2119}
+.cart-tool-divider{height:50px;width:4px;background:#ec6531}
+.cart-count{position:absolute;right:-10px;top:-8px;min-width:25px;height:25px;padding:0 3px;border-radius:25px;background:white;display:grid;place-items:center;box-shadow:0 2px 5px #31201826;color:#5d4437;font-size:10px;font-weight:800}
+.menu-layout{display:grid;grid-template-columns:314px minmax(0,1fr);gap:18px}
+.menu-aside{padding-top:0;min-width:0}
+.aside-label{width:max-content;max-width:100%;display:flex;align-items:center;gap:13px;background:#fff;padding:12px 16px;border-radius:5px;box-shadow:0 3px 8px #39240c24;margin-bottom:18px;font:700 19px/1.1 'Playfair Display',Georgia,serif}
+.aside-label i{font-size:21px}
+/* Poster: chữ HTML nằm trên nền họa tiết, không còn phụ thuộc chữ in trong ảnh */
+.aside-poster{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  aspect-ratio:256/383;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:17px;
+  background-color:#2b2421;
+  /* Phóng phần họa tiết ở đáy ảnh cũ để ẩn hoàn toàn dòng chữ đã in sẵn */
+  background-image:linear-gradient(180deg,rgba(30,24,21,.18),rgba(30,24,21,.39)),url("../img/sidebar-poster-design.webp");
+  background-size:100% 100%,auto 450%;
+  background-position:center,center bottom;
+  background-repeat:no-repeat;
+  box-shadow:var(--shadow);
+}
+.aside-poster::before{
+  content:"";
+  position:absolute;
+  top:8%;right:-8px;
+  width:64px;height:12px;
+  border-radius:20px;
+  background:linear-gradient(90deg,#b5935b,rgba(181,147,91,0));
+  pointer-events:none;
+}
+.aside-poster::after{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(208,166,101,.18);
+  border-radius:12px;
+  pointer-events:none;
+}
+.aside-poster-content{
+  position:relative;
+  z-index:1;
+  width:100%;
+  padding:20px 10px;
+  text-align:center;
+}
+.aside-poster-kicker{
+  display:block;
+  margin-bottom:14px;
+  color:#d5ae70;
+  font-size:clamp(10px,1.05vw,14px);
+  font-weight:700;
+  letter-spacing:.045em;
+}
+.aside-poster-title{
+  margin:0;
+  color:#fff9ef;
+  font:700 clamp(22px,2.4vw,37px)/1.35 'Playfair Display',Georgia,serif;
+  text-shadow:0 3px 10px rgba(0,0,0,.6);
+}
+
+.aside-photo{display:block;margin-top:19px;width:100%;height:auto;aspect-ratio:256/149;object-fit:cover;border-radius:15px;box-shadow:var(--shadow)}
+.menu-main{min-width:0}.menu-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;border-radius:13px;scrollbar-width:none}
+.menu-slides::-webkit-scrollbar{display:none}
+.menu-page{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:20px;flex:0 0 100%;min-width:100%;scroll-snap-align:start;padding:1px 1px 5px}
+.food-card{position:relative;overflow:hidden;border-radius:16px;background:#49372c;aspect-ratio:.71;min-width:0;box-shadow:0 2px 6px #3a20151b;isolation:isolate}
+.food-card>img{display:block;height:100%;width:100%;object-fit:cover;transition:transform .35s}
+.food-card:hover>img{transform:scale(1.035)}
+.food-card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#160f0de8 0%,#1e1415a6 20%,transparent 55%);pointer-events:none}
+.food-card-content{position:absolute;z-index:1;bottom:10px;left:9px;right:9px;color:white;text-align:center}
+.food-card h3{font-size:13px;line-height:1.3;font-weight:600;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.food-card p{color:#dedbd6;font-size:9px;font-style:italic;margin:4px 0 9px}
+.food-card-bottom{display:flex;gap:6px;align-items:center}
+.food-price,.food-buy{flex:1;min-width:0;display:grid;place-items:center;min-height:29px;padding:7px 2px;border-radius:8px;line-height:1.1;white-space:nowrap;font-size:10px}
+.food-price{border:1px solid #f2b77c;color:#fff5dd;background:#281c1b55}
+.food-buy{border:0;background:#fbb348;color:#352016;font-weight:700}.food-buy:hover{background:#ffd68e}
+.empty-state{grid-column:1/-1;min-height:330px;display:grid;place-items:center;text-align:center;color:#735749}
+.empty-state i{font-size:32px;color:#f58232}
+.pager{display:flex;align-items:center;justify-content:center;gap:11px;min-height:69px;margin-top:8px}
+.pager button{width:39px;height:39px;flex:0 0 auto;border-radius:50%;border:1px solid #cdbbae;background:white;color:#3d3330;font-size:12px;transition:background .2s}
+.pager button.active{color:white;border-color:var(--brick);background:var(--brick)}
+.pager button:not(:disabled):hover{background:var(--cocoa);color:white}
+.pager button:disabled{opacity:.4;cursor:default}.pager button.arrow{font-size:16px;background:transparent}
+
+/* 04 · drinks and cakes */
+.fresh-section{background:#f8eee7;padding-bottom:24px}
+.fresh-heading{min-height:179px;padding:24px 15px 21px;background:var(--peach);border-radius:15px 15px 21px 21px;display:flex;align-items:center;justify-content:center}
+.fresh-kicker{display:block;font-size:14px;font-weight:600;letter-spacing:1px}
+.fresh-heading h2{margin:2px 0 5px;color:#eb6424;font:700 clamp(45px,5.4vw,70px)/1.1 'Dancing Script',cursive;text-shadow:1px 1px #eeb186}
+.fresh-heading p{margin:0;font-size:13px;color:#67554c;font-weight:500}
+.fresh-content{padding:15px 30px 0}
+.fresh-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.fresh-grid .food-card{aspect-ratio:.725;border-radius:16px}
+.fresh-grid .food-card h3{font-size:12px}
+
+/* 05 · chef Lena */
+.chef-section{padding:78px 0 80px;background:white}
+.chef-section .container-xxl{padding-inline:34px}
+.chef-photo-frame{width:min(420px,87%);margin-left:0;position:relative}
+.chef-photo-frame img{display:block;width:100%;height:510px;object-fit:cover;object-position:50% 42%;border:3px solid #eeb58d;border-radius:25px;image-rendering:auto;-webkit-filter:contrast(1.04) saturate(1.06);filter:contrast(1.04) saturate(1.06)}
+.chef-experience{position:absolute;right:-77px;top:-30px;display:grid;place-items:center;padding:16px 21px;background:#aa1b40;color:#fff;text-align:center;border-radius:16px;min-width:115px}
+.chef-experience strong{font-size:40px;line-height:1.05;font-weight:800}.chef-experience span{font-size:10px;line-height:1.4;font-weight:800}
+.chef-content{padding-left:12px;max-width:680px}
+.handwriting{color:#f06b2c!important;font:700 40px/1.1 'Dancing Script',cursive!important;margin:0 0 4px!important}
+.chef-content h2{color:#b01d41;font:800 49px/1.15 'Playfair Display',serif;margin:0 0 25px}
+.chef-content blockquote{padding-left:21px;border-left:4px solid var(--brick);font:italic 20px/1.6 'Playfair Display',Georgia,serif;color:#6c5f58;margin:0 0 29px}
+.chef-content>p:not(.handwriting){font-size:16px;line-height:1.85;color:#77716d;margin:0 0 15px}
+.btn-ink{float:right;border:0;border-radius:25px;background:#101010;color:white;font-weight:800;font-size:11px;padding:12px 25px}.btn-ink:hover{background:var(--brick);color:white}
+
+/* 06 · three regions */
+.regions-section{background:#fff8ee;padding:35px 0 38px}
+.regions-section .container-xxl{padding-inline:24px}
+.section-heading h2{font:700 33px/1.25 'Playfair Display',serif;display:flex;align-items:center;justify-content:center;gap:15px;margin:0}
+.section-heading h2 span{width:70px;height:1px;background:#d88e64}
+.section-heading p{font-size:13px;color:#957a6e;margin:14px 0 29px}
+.region-card{display:flex;flex-direction:column;height:100%;border:1px solid #e9ddd0;background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 7px #2418081b}
+.region-card img{width:100%;height:auto;aspect-ratio:2.5;object-fit:cover;display:block;flex-shrink:0}
+.region-card-body{display:flex;flex:1;flex-direction:column;padding:14px 17px 19px}
+.region-card h3{font:700 20px/1.3 'Playfair Display',serif;margin:0 0 5px}
+.region-card p{font-size:12px;line-height:1.45;color:#897a71;margin:0 0 8px}
+.region-card button{align-self:flex-start;margin-top:auto;padding:0;border:0;background:transparent;color:#ba5a24;font-size:11px;font-weight:700}
+.region-card button:hover{text-decoration:underline}
+
+/* 07 · featured dish banner */
+.featured-section{padding:0;background:#fff9f0}
+.featured-section .container-xxl{padding-inline:0}
+.featured-banner{position:relative;display:grid;grid-template-columns:295px 380px minmax(300px,1fr) 230px;align-items:stretch;min-height:230px;background:linear-gradient(#17110c4d,#17110c4d),#17110c url('../img/region-lotus-background.jpg') center 56% / cover no-repeat;color:#fff;border-radius:15px;overflow:hidden;isolation:isolate}
+.featured-label{padding:38px 45px;font:700 28px/1.2 'Playfair Display',serif;color:#fff5e5}
+.featured-banner>img{width:100%;height:100%;object-fit:cover}
+.featured-copy{align-self:center;padding:22px 20px}
+.featured-overline{display:block;color:#f4be82;font-size:11px;font-weight:800;letter-spacing:.4px}
+.featured-copy h2{font:700 31px/1.2 'Playfair Display',serif;margin:7px 0 3px}
+.featured-copy p{font-size:12px;color:#e6d2c7;margin:0 0 7px}
+.featured-copy strong{font-size:16px;color:#ffc188}
+.btn-featured{align-self:center;justify-self:center;background:#f2762c;color:white;border:0;border-radius:30px;padding:12px 20px;font-size:12px;font-weight:700;white-space:nowrap;z-index:1}
+.btn-featured:hover{background:#ff984f;color:white}
+
+/* 08 · footer đồng bộ trang chủ */
+.footer{background:linear-gradient(110deg,#91694f 0%,var(--cocoa) 52%,#9c7355 100%);color:#fff;padding:18px 0;border-top:2px solid #e4c17e}
+.footer h5{font-family:'Be Vietnam Pro',Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:.045em;margin-bottom:10px}
+.footer h5::after{content:"";display:block;width:36px;height:2px;margin-top:8px;background:#e4c17e}
+.footer p{color:rgba(255,255,255,.88);font-size:13px;line-height:1.55;margin-bottom:8px}
+.footer a{color:#fff;transition:color .2s ease}.footer a:hover{color:#f3d795}
+.footer p i{display:inline-block;width:18px;color:#f0cf8b}
+.footer-img{width:100%;height:150px;display:block;object-fit:cover;border:1px solid rgba(255,255,255,.45);border-radius:10px;box-shadow:0 10px 24px rgba(48,30,20,.24)}
+
+/* 09 · cart / dialog / toast */
+.offcanvas-header,.booking-modal .modal-header{background:#fbe9df}
+.offcanvas-title{font-weight:800}.booking-modal{border:0;border-radius:16px;overflow:hidden}.booking-modal .modal-title{font-family:'Playfair Display',serif}
+.booking-modal .form-label{font-size:12px;font-weight:700}
+.cart-row{display:grid;grid-template-columns:64px minmax(0,1fr) 23px;gap:12px;align-items:start;padding:15px 0;border-bottom:1px solid #efe1d6}
+.cart-row img{width:64px;height:70px;object-fit:cover;border-radius:8px}.cart-row-name{font-size:13px;font-weight:700;margin:0 0 4px}.cart-row-unit{font-size:12px;color:#b54b24;font-weight:700}
+.cart-quantity{display:inline-flex;align-items:center;gap:10px;border:1px solid #dfcabb;border-radius:19px;margin-top:8px;padding:1px 8px}.cart-quantity button{background:none;border:0}
+.cart-remove{background:none;border:0;color:#b81b43}.cart-summary{padding-top:17px;border-top:1px solid #e9dad0}
+.btn-checkout{background:#ed762f;border:0;border-radius:10px;color:white;font-weight:700;padding:11px}.btn-checkout:hover{background:#ce5720;color:white}
+
+.site-header{position:sticky;top:0;z-index:1030}
+
+/* laptop */
+@media(max-width:1199.98px){
+ .site-header .navbar{padding-inline:16px}.navbar-nav{gap:5px!important}.nav-link{font-size:12.8px}
+ .categories-bar{gap:10px;padding-inline:22px}.category-chip{min-width:108px;padding:8px 12px;gap:12px}
+ .menu-search-row{padding-inline:90px}.menu-sort-row{padding-left:27%}.menu-layout{grid-template-columns:254px minmax(0,1fr);gap:15px}
+ .menu-aside{padding-top:0}.menu-page{gap:12px}.food-card h3{font-size:11px}.food-price,.food-buy{font-size:9px}
+ .fresh-grid{gap:13px}.featured-banner{grid-template-columns:220px 280px minmax(250px,1fr) 180px}.featured-label{padding:28px}
+ .chef-experience{right:-40px}
+}
+/* tablet */
+@media(max-width:991.98px){
+ .site-header .navbar{min-height:72px}.navbar-collapse{padding:15px 10px 20px}.navbar-nav{gap:0!important}
+ .submenu-list{position:static;box-shadow:none;border-left:2px solid #ecc3a3;margin-left:10px;border-radius:0}
+ .dropdown-submenu:hover>.submenu-list{display:none}.dropdown-submenu.show>.submenu-list{display:block}
+ .hero-arrow{right:9px}
+ .categories-bar{justify-content:center}.menu-search-row{padding-inline:42px}.menu-sort-row{padding-left:22%}
+ .cart-toolbar-button{min-width:148px;gap:13px;padding:8px 13px;height:55px}.cart-tool-icon{font-size:28px}.cart-tool-divider{height:35px}.cart-count{min-width:21px;height:21px}
+ .menu-layout{grid-template-columns:205px minmax(0,1fr)}.menu-aside{padding-top:0}.aside-label{font-size:14px}
+ .menu-page{gap:9px}.food-card h3{font-size:10px}.food-card p{font-size:8px;margin:3px 0 6px}.food-card-content{left:5px;right:5px;bottom:6px}
+ .food-price,.food-buy{font-size:8px;min-height:24px;padding:5px 0}
+ .fresh-grid{gap:9px}.fresh-grid .food-card h3{font-size:10px}
+ .chef-section{padding:55px 0}.chef-photo-frame img{height:400px}.handwriting{font-size:32px!important}.chef-content h2{font-size:37px}.chef-content blockquote{font-size:16px;margin-bottom:18px}.chef-content>p:not(.handwriting){font-size:13px}
+ .featured-banner{grid-template-columns:170px 245px 1fr}.featured-label{font-size:22px}.featured-copy h2{font-size:25px}.btn-featured{grid-column:3;justify-self:start;margin:0 0 20px 20px}
+}
+/* phone */
+@media(max-width:767.98px){
+ html{scroll-padding-top:65px}.topbar{display:none!important}
+ .hero-frame{width:100%;aspect-ratio:1.4}.hero-artwork{object-fit:cover}.hero-copy{padding:18px 38px}.hero-handwriting{font-size:22px}.hero-copy h1{font-size:43px;letter-spacing:2px}.hero-description{max-width:310px;margin:11px 0;font-size:11px;line-height:1.5}.hero-breadcrumb{font-size:9px;padding:6px 12px}.hero-arrow{right:12px;width:33px;height:33px;font-size:12px}
+ .menu-section>.container-xxl{padding-inline:13px}.categories-bar{min-height:0;padding:18px 0;gap:9px}.category-chip{font-size:11px;min-width:0;gap:7px;padding:8px 11px}.category-chip i{font-size:13px}
+ .menu-search-row{padding:9px 0;min-height:70px;justify-content:center}.search-form{gap:12px}.search-icon{font-size:24px}.search-field{width:min(325px,calc(100vw - 100px))}
+ .menu-sort-row{padding:9px 0;min-height:80px;gap:12px}.sort-inline{gap:7px}.sort-label{font-size:10px}.sort-select{width:139px;height:38px;padding-inline:9px;font-size:10px}
+ .cart-toolbar-button{min-width:105px;gap:7px;padding:6px 9px;height:46px}.cart-tool-icon{font-size:22px}.cart-tool-divider{height:26px;width:2px}.cart-count{min-width:17px;height:17px;font-size:8px;right:-6px}
+ .menu-layout{display:block}.menu-aside{display:none}.menu-page{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.food-card{aspect-ratio:.75}.food-card-content{left:9px;right:9px;bottom:9px}.food-card h3{font-size:12px}.food-card p{font-size:9px;margin:4px 0 8px}.food-price,.food-buy{font-size:10px;padding:7px 1px}
+ .fresh-heading{min-height:139px;border-radius:11px;padding:25px 14px}.fresh-kicker{font-size:11px}.fresh-heading h2{font-size:47px}.fresh-heading p{font-size:11px}.fresh-content{padding:15px 14px 0}.fresh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fresh-grid .food-card h3{font-size:11px}
+ .chef-section{padding:48px 0}.chef-section .container-xxl{padding-inline:20px}.chef-photo-frame{margin:0 auto 25px;width:min(345px,83%)}.chef-photo-frame img{height:380px}.chef-experience{right:-22px;top:-18px;min-width:95px;padding:10px 15px}.chef-experience strong{font-size:32px}.chef-content{padding-left:0}.chef-content h2{font-size:34px}
+ .regions-section .container-xxl{padding-inline:18px}.section-heading h2{font-size:24px;gap:9px}.section-heading h2 span{width:28px}.section-heading p{font-size:11px}
+ .featured-section .container-xxl{padding-inline:12px}.featured-banner{grid-template-columns:1fr 1fr;border-radius:13px}.featured-label{grid-column:1;font-size:22px;padding:23px}.featured-banner>img{grid-column:2;grid-row:1;max-height:175px}.featured-copy{grid-column:1/-1;padding:22px 23px 0}.btn-featured{grid-column:1/-1;justify-self:start;margin:10px 0 23px 23px}
+}
+@media(max-width:389.98px){.food-price,.food-buy{font-size:8px}.category-chip{padding:7px 9px}.fresh-grid,.menu-page{gap:8px}.sort-select{width:125px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* ======================================================================
+   EATOPIA | MENU VISUAL REFINEMENT (11/2026)
+   Chỉ tinh chỉnh giao diện. Giữ nguyên ID, data attributes và menu.js.
+   Warm neutral / cocoa / burnt orange palette, responsive & readable.
+   ====================================================================== */
+:root{
+  --menu-bg:#faf5ef;
+  --menu-paper:#fffdfa;
+  --menu-ink:#36251d;
+  --menu-muted:#806d60;
+  --menu-line:#eaded1;
+  --menu-accent:#b9562a;
+  --menu-accent-dark:#96421e;
+  --menu-accent-soft:#fff0e4;
+}
+
+/* Bố cục chung: nhẹ, có nhịp và cùng một khổ nội dung */
+.menu-section{background:var(--menu-bg);padding:0 0 48px}
+.menu-section>.container-xxl,.fresh-content{max-width:1320px}
+.hero-frame{aspect-ratio:2.5}
+.hero-copy{padding:30px 8%}
+.hero-copy h1{font-size:clamp(40px,5.8vw,72px)}
+.hero-description{margin:13px 0 14px;max-width:570px}
+
+/* Bộ lọc danh mục: màu nhã, không còn chip cam đậm chen nhau */
+.categories-bar{
+  justify-content:center;min-height:0;gap:10px;
+  padding:23px 12px 17px;
+}
+.category-chip{
+  min-width:0;gap:9px;padding:10px 16px;
+  border:1px solid #e6cbb7;border-radius:999px;
+  background:#fffcf8;color:#624636;
+  box-shadow:none;font-size:12px;font-weight:700;
+  transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+.category-chip i{font-size:15px;color:#a97550}
+.category-chip:hover{background:#fff1e6;border-color:#d9a47c;transform:translateY(-1px)}
+.category-chip.active{
+  background:var(--menu-accent);border-color:var(--menu-accent);
+  color:#fff;box-shadow:0 3px 9px #8c441f27;
+}
+.category-chip.active i{color:#fff}
+.category-food-icon{width:1.35em;height:1.35em;flex:none;color:#a97550}
+.category-chip.active .category-food-icon{color:currentColor}
+
+/* Một hàng công cụ thay vì hai khối cao, lỏng lẻo */
+.menu-tools{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;margin:0 6px 23px;padding:13px 16px;
+  background:#fffdfa;border:1px solid var(--menu-line);
+  border-radius:15px;box-shadow:0 5px 21px #51341b0a;
+}
+.menu-search-row{
+  display:flex;align-items:center;flex:1;min-width:210px;
+  min-height:0;padding:0;border:0;
+}
+.search-form{width:100%;max-width:460px;gap:0}
+.search-field{
+  width:100%;height:44px;border:1px solid #e4d4c8;
+  border-radius:11px;box-shadow:none;background:#fff;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search-field:focus-within{border-color:#c17c52;box-shadow:0 0 0 3px #de9b6d25}
+.search-field input{font-size:12.5px;padding:0 14px;color:var(--menu-ink)}
+.search-field input::placeholder{color:#9b8b82}
+.search-field button{width:43px;flex-basis:43px;background:var(--menu-accent);font-size:17px}
+.search-field button:hover{background:var(--menu-accent-dark)}
+.menu-sort-row{
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:14px;min-height:0;padding:0;flex-shrink:0;
+}
+.sort-inline{gap:9px}
+.sort-label{font-size:12px;font-weight:700;color:#634b3d}
+.sort-select{
+  width:170px;height:44px;padding:8px 30px 8px 13px;
+  border:1px solid #e4d4c8;border-radius:11px;
+  background-color:#fff;font-size:12px;color:var(--menu-ink);
+  box-shadow:none;
+}
+.sort-select:focus{border-color:#c17c52;box-shadow:0 0 0 3px #de9b6d25}
+.cart-toolbar-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:11px;min-width:128px;height:44px;padding:8px 14px;
+  border:1px solid var(--menu-accent);border-radius:11px;
+  background:var(--menu-accent);color:#fff;
+}
+.cart-toolbar-button:hover{background:var(--menu-accent-dark);border-color:var(--menu-accent-dark)}
+.cart-tool-icon{font-size:19px;color:inherit}
+.cart-tool-label{font-size:12px;font-weight:700;white-space:nowrap}
+.cart-count{
+  top:-6px;right:-10px;min-width:18px;height:18px;
+  padding:0 3px;background:#fff;color:var(--menu-accent-dark);
+  font-size:10px;box-shadow:none;border:1px solid #e9d6c6;
+}
+
+/* Sidebar và lưới sản phẩm thẳng hàng, cùng hệ kích thước */
+.menu-layout{grid-template-columns:258px minmax(0,1fr);gap:22px;align-items:start;padding-inline:6px}
+.menu-aside{padding-top:0}
+.aside-label{
+  width:100%;justify-content:flex-start;gap:11px;
+  margin:0 0 13px;padding:13px 15px;
+  background:var(--menu-paper);color:var(--menu-ink);
+  border:1px solid var(--menu-line);border-radius:12px;
+  box-shadow:none;font:700 16px/1.35 'Playfair Display',Georgia,serif;
+}
+.aside-label i{font-size:19px;color:var(--menu-accent)}
+.aside-poster{
+  border:1px solid #e4d1be;border-radius:14px;
+  box-shadow:0 5px 16px #5335211e;
+}
+.aside-poster-content{padding-inline:16px}
+.aside-poster-kicker{font-size:clamp(10px,1.05vw,12px);letter-spacing:.065em}
+.aside-poster-title{font-size:clamp(22px,2.45vw,31px);line-height:1.37}
+.aside-photo{margin-top:14px;border:1px solid #e4d1be;border-radius:13px;box-shadow:0 4px 15px #53352116}
+.region-guide{
+  position:relative;overflow:hidden;padding:20px 15px 13px;
+  border:1px solid #946839;border-radius:14px;
+  background:#17110c url('../img/region-lotus-background.jpg') right center / cover no-repeat;
+  background-image:linear-gradient(180deg,#17110cf2 0%,#17110c75 43%,#17110cf2 100%),url('../img/region-lotus-background.jpg');
+  box-shadow:0 7px 18px #31190c29;
+}
+.region-guide-kicker{color:#f4c984;font-size:10px;font-weight:800;letter-spacing:.13em}
+.region-guide h2{
+  position:relative;margin:7px 0 5px;color:#fff6e8;
+  font:700 28px/1.06 'Playfair Display',Georgia,serif;
+  text-shadow:0 2px 6px #100b08;
+}
+.region-guide h2 em{color:#ffd18e;font-weight:700}
+.region-guide-intro{margin:0 0 14px;color:#fae5cb;font-size:11px;line-height:1.5}
+.region-guide-list{display:grid;gap:8px}
+.region-guide-item{
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px;
+  border:1px solid #ba9463;border-radius:11px;text-align:left;color:#3e291b;
+  background:#fff5e6;transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.region-guide-item:hover,.region-guide-item:focus-visible{
+  transform:translateX(3px);border-color:#dfa65d;
+  box-shadow:0 4px 12px #180e0866;
+}
+.region-guide-item:focus-visible{outline:2px solid #ffdb9b;outline-offset:2px}
+.region-guide-icon{
+  display:grid;place-items:center;flex:0 0 34px;height:34px;
+  border-radius:10px;font-size:16px;
+}
+.region-guide-item.north .region-guide-icon{background:#e8f0df;color:#58734d}
+.region-guide-item.central .region-guide-icon{background:#f8e6d6;color:#ae6033}
+.region-guide-item.south .region-guide-icon{background:#f9edcf;color:#9b762a}
+.region-guide-copy{display:grid;gap:2px;min-width:0}
+.region-guide-copy strong{font-size:12px;line-height:1.2}
+.region-guide-copy small{color:#664b3b;font-size:9px;line-height:1.3}
+.region-guide-count{display:grid;justify-items:center;margin-left:auto;color:#a65330;line-height:1}
+.region-guide-count b{font:700 16px 'Playfair Display',Georgia,serif}
+.region-guide-count small{margin-top:3px;color:#9b8576;font-size:8px}
+.region-guide-note{
+  display:flex;align-items:center;gap:7px;margin-top:12px;padding-top:10px;
+  border-top:1px solid #bb925e;color:#fae5cb;font-size:10px;line-height:1.4;
+}
+.region-guide-note i{flex:0 0 auto;color:#ffd18e;font-size:14px}
+.aside-feature{
+  position:relative;overflow:hidden;margin-top:12px;height:130px;
+  border:1px solid #e4d1be;border-radius:13px;
+  box-shadow:0 4px 15px #53352116;
+}
+.aside-feature img{width:100%;height:100%;object-fit:cover}
+.aside-feature::after{
+  content:"";position:absolute;inset:30% 0 0;
+  background:linear-gradient(transparent,#261710d9);pointer-events:none;
+}
+.aside-feature-caption{
+  position:absolute;z-index:1;right:11px;bottom:10px;left:11px;
+  display:grid;gap:3px;color:#fff;
+}
+.aside-feature-caption span{color:#f6cb90;font-size:8px;font-weight:800;letter-spacing:.12em}
+.aside-feature-caption strong{font:600 13px/1.25 'Playfair Display',Georgia,serif}
+.aside-recommendation{
+  position:relative;overflow:hidden;margin-top:12px;padding:15px;
+  border:1px solid #e8d4b8;border-radius:14px;
+  background:linear-gradient(145deg,#fff8eb 0%,#f6e8d3 100%);
+  box-shadow:0 5px 16px #5335210d;
+}
+.aside-recommendation::after{
+  content:"";position:absolute;right:-20px;bottom:-37px;width:104px;height:104px;
+  border:1px solid #d5ad7866;border-radius:50%;pointer-events:none;
+}
+.aside-recommendation-kicker{display:flex;align-items:center;justify-content:space-between;color:#a46b43;font-size:8px;font-weight:800;letter-spacing:.12em}
+.aside-recommendation-kicker i{color:#b67739;font-size:16px}
+.aside-recommendation h3{margin:8px 0 6px;color:#422c21;font:700 19px/1.2 'Playfair Display',Georgia,serif}
+.aside-recommendation p{margin:0 0 12px;color:#786354;font-size:10px;line-height:1.55}
+.aside-recommendation p strong{color:#543b2b}
+.aside-recommendation-add{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  width:100%;padding:9px 11px;border:0;border-radius:9px;
+  background:#a65330;color:#fff;font-size:10px;font-weight:700;
+  transition:background .18s,transform .18s;
+}
+.aside-recommendation-add:hover{transform:translateY(-1px);background:#874126}
+.aside-recommendation-add:focus-visible,.aside-recommendation-link:focus-visible{outline:2px solid #7d3b25;outline-offset:3px}
+.aside-recommendation-link{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  margin-top:10px;color:#825239;font-size:9px;font-weight:700;text-decoration:none;
+}
+.aside-recommendation-link:hover{color:#a65330}
+
+.menu-slides{border-radius:0}
+.menu-page{gap:15px;padding:1px 1px 8px}
+.food-card{
+  aspect-ratio:.79;border-radius:13px;background:#584037;
+  border:1px solid #ffffff75;box-shadow:0 4px 12px #3923151b;
+  transition:box-shadow .2s,transform .2s;
+}
+.food-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px #39231528}
+.food-card::after{background:linear-gradient(0deg,#160f0de8 0%,#251916b8 29%,#2519161a 66%,transparent 100%)}
+.food-card-content{left:12px;right:12px;bottom:12px;text-align:left}
+.food-card h3{
+  font-size:13px;line-height:1.35;font-weight:700;
+  white-space:normal;overflow:hidden;text-overflow:clip;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+}
+.food-card p{font-size:10.5px;margin:5px 0 11px;color:#f6eadd}
+.food-card-bottom{gap:6px}
+.food-price,.food-buy{
+  min-height:34px;padding:8px 5px;font-size:11px;line-height:1.2;
+  border-radius:8px;
+}
+.food-price{background:#2118178a;border:1px solid #e9c49e;color:#fff3e2;font-weight:700}
+.food-price.discounted{display:flex;flex:2;flex-direction:row;align-items:center;justify-content:center;gap:4px}
+.food-price del{color:#c3bdc0;font-size:clamp(7px,.72vw,10px);font-weight:400}
+.food-price strong{color:#ff536b;font-size:clamp(8px,.82vw,11px)}
+.food-discount-badge{position:absolute;z-index:2;top:12px;left:12px;padding:5px 8px;border-radius:6px;background:#b83224;color:#fff;font-size:12px;font-weight:800;line-height:1}
+.food-buy{background:#f4b263;color:#42260f;font-weight:800}
+.food-buy:hover{background:#ffcb84}
+.pager{gap:8px;min-height:60px;margin-top:12px}
+.pager button{width:36px;height:36px;border-color:#e2cfbf;font-weight:700}
+.pager button.active{background:var(--menu-accent);border-color:var(--menu-accent)}
+.pager button:not(:disabled):hover{background:#834627;color:#fff}
+
+/* Các phần bên dưới đồng bộ card/nhịp trắng, không thay cấu trúc */
+.fresh-section{background:#f9f3ed;padding-bottom:42px}
+.fresh-heading{min-height:145px;background:#fce9df;border-radius:0 0 18px 18px;padding:22px 14px}
+.fresh-heading h2{font-size:clamp(40px,4.7vw,59px);color:var(--menu-accent)}
+.fresh-heading p{color:#79635a}
+.fresh-content{padding:26px 20px 0}
+.fresh-search-form{max-width:460px;margin:0 auto 20px}
+.fresh-grid .empty-state{min-height:150px}
+#freshPagination:empty{display:none}
+.fresh-pagination{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;
+}
+.fresh-pagination button{
+  min-width:62px;min-height:36px;padding:4px 8px;border:1px solid #e2cfbf;border-radius:8px;
+  background:var(--menu-paper);color:var(--menu-ink);font-size:11px;font-weight:700;
+}
+.fresh-pagination button:hover:not(:disabled){border-color:var(--menu-accent);color:var(--menu-accent-dark)}
+.fresh-pagination button:disabled{opacity:.45;cursor:default}
+.fresh-pagination button:focus-visible,.fresh-page-status:focus-visible{outline:2px solid var(--menu-accent-dark);outline-offset:2px}
+.fresh-page-status{color:#624636;font-size:11px;font-weight:700;white-space:nowrap}
+.fresh-categories{display:flex;justify-content:center;align-items:flex-start;gap:9px;margin-top:16px}
+.fresh-page-link,.fresh-page-arrow{color:var(--menu-ink);text-decoration:none}
+.fresh-page-link{display:grid;justify-items:center;gap:5px;min-width:56px;border-radius:8px;font-weight:700}
+.fresh-page-circle{
+  display:grid;place-items:center;width:42px;height:42px;border:1px solid #e2cfbf;border-radius:50%;
+  background:#fffdfa;color:var(--menu-ink);font-size:14px;font-weight:700;
+}
+.fresh-page-arrow{background:transparent;font-size:20px;line-height:1}
+.fresh-page-label{font-size:11px;white-space:nowrap}
+.fresh-page-link.active .fresh-page-circle{background:var(--menu-accent);border-color:var(--menu-accent);color:#fff}
+.fresh-page-link:hover .fresh-page-circle,.fresh-page-arrow[href]:hover{background:var(--menu-accent-dark);border-color:var(--menu-accent-dark);color:#fff}
+.fresh-page-arrow[aria-disabled="true"]{opacity:.4;cursor:default}
+.fresh-categories a:focus-visible{outline:2px solid var(--menu-accent-dark);outline-offset:3px}
+.fresh-grid{gap:16px}
+.fresh-grid .food-card{aspect-ratio:.79}
+.fresh-grid .food-card h3{font-size:12.5px}
+.chef-section{padding-block:62px}
+.regions-section{padding:43px 0;background:#fffaf4}
+.region-card{border-radius:14px;box-shadow:0 5px 15px #39231510}
+.region-card-body{padding:17px 19px 20px}
+.featured-section{padding-bottom:24px;background:#fffaf4}
+.featured-section .container-xxl{max-width:1320px;padding-inline:12px}
+.featured-banner{border-radius:14px}
+
+/* Laptop: kích thước chữ không bị giảm quá nhỏ như stylesheet gốc */
+@media (min-width:992px) and (max-width:1199.98px){
+  .menu-layout{grid-template-columns:234px minmax(0,1fr);gap:18px}
+  .menu-page{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .food-card h3{font-size:13px}
+  .food-price,.food-buy{font-size:10.5px}
+  .menu-tools{gap:10px}
+  .sort-select{width:153px}
+  .fresh-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* Tablet: không ép 4 thẻ làm chữ 8–10px */
+@media (min-width:768px) and (max-width:991.98px){
+  .hero-frame{aspect-ratio:2.25}
+  .menu-tools{gap:12px;flex-wrap:wrap}
+  .menu-search-row{flex-basis:100%}
+  .search-form{max-width:none}
+  .menu-sort-row{width:100%;justify-content:space-between}
+  .menu-layout{grid-template-columns:206px minmax(0,1fr);gap:15px}
+  .menu-page{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .food-card h3{font-size:13px}
+  .food-card p{font-size:10px;margin:5px 0 10px}
+  .food-card-content{left:10px;right:10px;bottom:10px}
+  .food-price,.food-buy{font-size:10.5px;min-height:34px;padding:8px 4px}
+  .aside-label{font-size:14px;padding:12px 10px}
+  .region-guide{padding:16px 10px 12px}
+  .region-guide h2{font-size:23px}
+  .region-guide-item{gap:7px;padding:8px 6px}
+  .region-guide-icon{flex-basis:30px;height:30px}
+  .region-guide-copy small{font-size:9px}
+  .region-guide-count b{font-size:14px}
+  .aside-recommendation{padding:12px 10px}
+  .aside-recommendation h3{font-size:17px}
+  .aside-recommendation p{font-size:9px}
+  .fresh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .fresh-grid .food-card h3{font-size:12px}
+}
+/* Điện thoại: không bỏ bộ lọc; thanh chip cuộn ngang để tiết kiệm chiều cao */
+@media(max-width:767.98px){
+  .hero-frame{aspect-ratio:1.65}
+  .hero-copy{padding:18px 22px}
+  .hero-handwriting{font-size:clamp(19px,4.5vw,27px)}
+  .hero-copy h1{font-size:clamp(32px,8vw,49px)}
+  .hero-description{max-width:290px;font-size:11px;margin:9px 0}
+  .hero-breadcrumb{font-size:9px;padding:5px 12px}
+  .menu-section>.container-xxl{padding-inline:13px}
+  .categories-bar{
+    justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;
+    padding:16px 1px 13px;gap:8px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .categories-bar::-webkit-scrollbar{display:none}
+  .category-chip{flex:0 0 auto;min-width:0;white-space:nowrap;padding:9px 12px;font-size:11px;gap:7px}
+  .category-chip i{font-size:13px}
+  .menu-tools{display:flex;flex-wrap:wrap;gap:11px;margin:0 0 16px;padding:12px}
+  .menu-search-row{min-width:0;flex-basis:100%;padding:0;min-height:0}
+  .search-form{width:100%;max-width:none}
+  .search-field{width:100%;height:42px}
+  .menu-sort-row{width:100%;min-height:0;padding:0;gap:8px;justify-content:space-between}
+  .sort-inline{min-width:0;gap:6px}
+  .sort-label{font-size:11px}
+  .sort-select{width:min(39vw,165px);height:40px;font-size:11px;padding:7px 29px 7px 9px}
+  .cart-toolbar-button{min-width:0;flex:0 0 auto;height:40px;padding:6px 11px;gap:8px;border-radius:10px}
+  .cart-tool-icon{font-size:17px}
+  .cart-tool-label{font-size:11px}
+  .cart-count{min-width:17px;height:17px;font-size:9px}
+  .menu-layout{display:block;padding-inline:0}
+  .menu-aside{display:none}
+  .menu-page{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:1px 1px 7px}
+  .food-card{aspect-ratio:.79;border-radius:12px}
+  .food-card-content{left:9px;right:9px;bottom:10px}
+  .food-card h3{font-size:12px;line-height:1.28}
+  .food-card p{font-size:9.5px;margin:4px 0 8px}
+  .food-price,.food-buy{font-size:10px;min-height:31px;padding:7px 4px;border-radius:7px}
+  .fresh-heading{min-height:125px;padding:20px 12px}
+  .fresh-heading h2{font-size:43px}
+  .fresh-content{padding:18px 13px 0}
+  .fresh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .fresh-grid .food-card h3{font-size:11.5px}
+  .chef-section{padding:46px 0}
+  .regions-section{padding:32px 0}
+  .featured-section{padding-bottom:18px}
+}
+@media(max-width:389.98px){
+  .sort-select{width:130px}
+  .cart-tool-label{font-size:10px}
+  .food-card-content{left:8px;right:8px;bottom:8px}
+  .food-card h3{font-size:11.5px}
+  .food-card-bottom{gap:5px;flex-direction:column;align-items:stretch}
+  .food-price,.food-buy{min-height:26px;width:100%;font-size:10px;padding:5px 3px}
+  .menu-page,.fresh-grid{gap:9px}
+}
+
+
+/* Bản thử xử lý ảnh món ăn */
+.food-card:is([data-dish-id="bun-bo"], [data-dish-id="com-tam"], [data-dish-id="banh-troi-nuoc"])::after {
+  background: linear-gradient(to top, #160f0df5 0%, #231711d9 18%, #21151071 31%, transparent 55%);
+}
+
+.food-card[data-dish-id="bun-bo"] > img {
+  object-position: 50% 78%;
+  filter: brightness(1.08) saturate(1.08);
+}
+
+.food-card[data-dish-id="com-tam"] > img {
+  object-position: 50% 72%;
+  filter: brightness(1.10) saturate(1.06);
+}
+
+.food-card[data-dish-id="banh-troi-nuoc"] > img {
+  object-position: 20% center;
+  filter: brightness(1.12) contrast(1.03) saturate(1.04);
+}
+
+
+/* Bản thử cho 63 món còn lại. Tọa độ lấy theo chủ thể trong từng ảnh. */
+.food-card[data-dish-id]:not(:is([data-dish-id="bun-bo"], [data-dish-id="com-tam"], [data-dish-id="banh-troi-nuoc"]))::after {
+  background: linear-gradient(to top, #160f0df5 0%, #231711d9 18%, #21151071 31%, transparent 55%);
+}
+
+.food-card[data-dish-id]:not(:is([data-dish-id="bun-bo"], [data-dish-id="com-tam"], [data-dish-id="banh-troi-nuoc"])) > img {
+  object-position: var(--menu-photo-position, 50% 50%);
+  filter: brightness(var(--menu-photo-brightness, 1.08)) saturate(1.06);
+}
+
+.food-card[data-dish-id="bun-thang"] { --menu-photo-position: 50% 38%; --menu-photo-brightness: 1.08; }
+
+.food-card[data-dish-id="bun-mam"],
+.food-card[data-dish-id="bun-mam-dac-biet"] { --menu-photo-position: 50% 75%; --menu-photo-brightness: 1.12; }
+
+.food-card[data-dish-id="com-tam-suon"] { --menu-photo-position: 50% 72%; --menu-photo-brightness: 1.10; }
+
+.food-card[data-dish-id="bun-ca-hp"] { --menu-photo-position: 50% 66%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="cao-lau"],
+.food-card[data-dish-id="cao-lau-xa-xiu"] { --menu-photo-position: 50% 62%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="hu-tieu"],
+.food-card[data-dish-id="hu-tieu-kho"] { --menu-photo-position: 50% 58%; --menu-photo-brightness: 1.05; }
+
+.food-card[data-dish-id="bun-dau"],
+.food-card[data-dish-id="bun-dau-thap-cam"] { --menu-photo-position: 50% 63%; --menu-photo-brightness: 1.08; }
+
+.food-card[data-dish-id="bun-ca-loc"] { --menu-photo-position: 50% 76%; --menu-photo-brightness: 1.05; }
+
+.food-card[data-dish-id="banh-xeo"],
+.food-card[data-dish-id="banh-xeo-tom"] { --menu-photo-position: 50% 85%; --menu-photo-brightness: 1.13; }
+
+.food-card[data-dish-id="cuon-tom"],
+.food-card[data-dish-id="goi-cuon"] { --menu-photo-position: 50% 57%; --menu-photo-brightness: 1.08; }
+
+.food-card[data-dish-id="mi-quang"],
+.food-card[data-dish-id="mi-quang-tom"] { --menu-photo-position: 50% 76%; --menu-photo-brightness: 1.09; }
+
+.food-card[data-dish-id="ga-rang"] { --menu-photo-position: 50% 100%; --menu-photo-brightness: 1.16; }
+
+.food-card[data-dish-id="bun-bo-tai"] { --menu-photo-position: 50% 78%; --menu-photo-brightness: 1.08; }
+
+.food-card[data-dish-id="bun-cha"] { --menu-photo-position: 50% 75%; --menu-photo-brightness: 1.06; }
+
+.food-card[data-dish-id="com-hen"] { --menu-photo-position: 50% 78%; --menu-photo-brightness: 1.06; }
+
+.food-card[data-dish-id="banh-muot"] { --menu-photo-position: 50% 70%; --menu-photo-brightness: 1.10; }
+
+.food-card[data-dish-id="bo-sot-vang"] { --menu-photo-position: 50% 72%; --menu-photo-brightness: 1.05; }
+
+.food-card[data-dish-id="banh-canh-cua"] { --menu-photo-position: 50% 68%; --menu-photo-brightness: 1.05; }
+
+.food-card[data-dish-id="com-rang"] { --menu-photo-position: 50% 93%; --menu-photo-brightness: 1.08; }
+
+.food-card[data-dish-id="bun-quay"] { --menu-photo-position: 50% 69%; --menu-photo-brightness: 1.05; }
+
+.food-card[data-dish-id="banh-uot"] { --menu-photo-position: 50% 79%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="bun-ca-nt"] { --menu-photo-position: 50% 73%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="banh-trang"] { --menu-photo-position: 50% 88%; --menu-photo-brightness: 1.12; }
+
+.food-card[data-dish-id="banh-xeo-2"] { --menu-photo-position: 50% 65%; --menu-photo-brightness: 1.06; }
+
+.food-card[data-dish-id="pho-hn"] { --menu-photo-position: 58% 57%; --menu-photo-brightness: 1.11; }
+
+.food-card[data-dish-id="pho-ga-ha-noi"] { --menu-photo-position: 50% 59%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="nem-nuong-nha-trang"] { --menu-photo-position: 65% 55%; --menu-photo-brightness: 1.10; }
+
+.food-card[data-dish-id="matcha-latte"] { --menu-photo-position: 50% 52%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="tra-dao-cam-sa"] { --menu-photo-position: 50% 74%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="chanh-bac-ha"] { --menu-photo-position: 51% 70%; --menu-photo-brightness: 1.06; }
+
+.food-card[data-dish-id="tra-chanh-mat-ong"] { --menu-photo-position: 48% 68%; --menu-photo-brightness: 1.09; }
+
+.food-card[data-dish-id="tra-nhai"] { --menu-photo-position: 50% 67%; --menu-photo-brightness: 1.08; }
+
+.food-card[data-dish-id="tra-vai"] { --menu-photo-position: 52% 72%; --menu-photo-brightness: 1.03; }
+
+.food-card[data-dish-id="nuoc-dua-tuoi"] { --menu-photo-position: 49% 58%; --menu-photo-brightness: 1.10; }
+
+.food-card[data-dish-id="pepsi"] { --menu-photo-position: 43% 50%; --menu-photo-brightness: 1.12; }
+
+.food-card[data-dish-id="coca-cola"] { --menu-photo-position: 48% 50%; --menu-photo-brightness: 1.09; }
+
+.food-card[data-dish-id="banh-cuon-trai-cay"] { --menu-photo-position: 49% 54%; --menu-photo-brightness: 1.04; }
+
+.food-card[data-dish-id="banh-gato-dau"] { --menu-photo-position: 45% 78%; --menu-photo-brightness: 1.09; }
+
+.food-card[data-dish-id="banh-gato-socola"] { --menu-photo-position: 48% 68%; --menu-photo-brightness: 1.04; }
+
+.food-card[data-dish-id="banh-da-lon"] { --menu-photo-position: 50% 68%; --menu-photo-brightness: 1.06; }
+
+.food-card[data-dish-id="banh-ca-dau-do"] { --menu-photo-position: 50% 50%; --menu-photo-brightness: 1.01; }
+
+.food-card[data-dish-id="pancake-mat-ong"] { --menu-photo-position: 58% 57%; --menu-photo-brightness: 1.15; }
+
+.food-card[data-dish-id="cupcake-dau"] { --menu-photo-position: 46% 54%; --menu-photo-brightness: 1.03; }
+
+.food-card[data-dish-id="banh-hoa-dao"] { --menu-photo-position: 53% 54%; --menu-photo-brightness: 1.03; }
+
+.food-card[data-dish-id="donut-ba-vi"] { --menu-photo-position: 49% 53%; --menu-photo-brightness: 1.08; }
+
+.food-card[data-dish-id="banh-trung-thu"] { --menu-photo-position: 49% 52%; --menu-photo-brightness: 1.10; }
+
+.food-card[data-dish-id="banh-mi-dai"] { --menu-photo-position: 49% 52%; --menu-photo-brightness: 1.09; }
+
+.food-card[data-dish-id="do-uong-trai-cay"] { --menu-photo-position: 48% 57%; --menu-photo-brightness: 1.10; }
+
+.food-card[data-dish-id="croissant-bo"] { --menu-photo-position: 43% 52%; --menu-photo-brightness: 1.10; }
+
+.food-card[data-dish-id="banh-su-kem"] { --menu-photo-position: 50% 50%; --menu-photo-brightness: 1.06; }
+
+.food-card[data-dish-id="banh-quy"] { --menu-photo-position: 49% 52%; --menu-photo-brightness: 1.08; }
+
+.food-card[data-dish-id="banh-nuong-dau-do"] { --menu-photo-position: 48% 100%; --menu-photo-brightness: 1.15; }
+
+.food-card[data-dish-id="banh-phu-the"] { --menu-photo-position: 51% 55%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="banh-com"] { --menu-photo-position: 51% 52%; --menu-photo-brightness: 1.07; }
+
+.food-card[data-dish-id="banh-sua-dai-loan"] { --menu-photo-position: 63% 75%; --menu-photo-brightness: 1.06; }
+
+.food-card[data-dish-id="socola-vien"] { --menu-photo-position: 31% 52%; --menu-photo-brightness: 1.15; }
+
+
+/* Tăng độ nét cho ba ảnh banner của trang Thực đơn. */
+#heroFrame > .hero-artwork {
+  filter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22sharpen%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeConvolveMatrix%20order%3D%223%22%20kernelMatrix%3D%220%20-0.15%200%20-0.15%201.60%20-0.15%200%20-0.15%200%22%20edgeMode%3D%22duplicate%22%20preserveAlpha%3D%22true%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#sharpen");
+}
+
+#heroFrame > .hero-artwork:nth-of-type(3) {
+  filter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22sharpen%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeConvolveMatrix%20order%3D%223%22%20kernelMatrix%3D%220%20-0.26%200%20-0.26%202.04%20-0.26%200%20-0.26%200%22%20edgeMode%3D%22duplicate%22%20preserveAlpha%3D%22true%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#sharpen");
+}

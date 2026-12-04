@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#86ccdb">
+  <meta name="description" content="EATOPIA - Khám phá thực đơn ẩm thực Việt ba miền, thức uống và bánh ngọt.">
+  <title>Thực đơn | EATOPIA - Tinh hoa ẩm thực Việt</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./web/css/menu.css">
+  
+  <link rel="stylesheet" href="./web/css/site-ui.css">
+  <script defer src="./web/java/site-ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+  <!-- Top strip -->
+  <div class="topbar d-none d-md-block">
+    <div class="container-xxl d-flex align-items-center justify-content-between gap-3">
+      <div class="topbar-social" aria-label="Mạng xã hội">
+        <a href="#lien-he" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#lien-he" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="mailto:nhom7@zalo.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+      </div>
+      <div class="topbar-details d-flex gap-4 align-items-center">
+        <span><i class="bi bi-geo-alt"></i> TP Vinh</span>
+        <span><i class="bi bi-envelope"></i> lienlaplanhxinhlunglinh@gmail.com</span>
+        <span><i class="bi bi-telephone"></i> 0326865593</span>
+        <span><i class="bi bi-clock"></i> 07:00–22:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main navigation · Bootstrap 5 dropdown and a second-level submenu -->
+  <header class="site-header" id="top">
+    <nav class="navbar navbar-expand-lg container-xxl" aria-label="Điều hướng chính">
+      <a href="index.html" class="navbar-brand brand d-flex align-items-center gap-2">
+        <span class="brand-mark" aria-hidden="true"><img src="./web/img/loga_eatopia_navbar.png" alt=""></span>
+        <span class="brand-words"><strong>Eatopia</strong><small>Ngon từ cái nhìn đầu tiên</small></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav" aria-controls="primaryNav" aria-expanded="false" aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
+      <div id="primaryNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">TRANG CHỦ</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" id="menuDropdown" aria-current="page" href="menu.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">THỰC ĐƠN</a>
+            <ul class="dropdown-menu menu-dropdown" aria-labelledby="menuDropdown">
+              <li class="dropdown-submenu">
+                <button type="button" class="dropdown-item dropdown-toggle submenu-toggle" aria-expanded="false" aria-controls="menuSubmenu">Món ăn ba miền</button>
+                <ul class="dropdown-menu submenu-list" id="menuSubmenu">
+                  <li><a class="dropdown-item" href="menu.html?category=all#menu" data-menu-category="all">Tất cả món ăn</a></li>
+                  <li><a class="dropdown-item" href="menu.html?category=north#menu" data-menu-category="north">Ẩm thực Miền Bắc</a></li>
+                  <li><a class="dropdown-item" href="menu.html?category=central#menu" data-menu-category="central">Ẩm thực Miền Trung</a></li>
+                  <li><a class="dropdown-item" href="menu.html?category=south#menu" data-menu-category="south">Ẩm thực Miền Nam</a></li>
+                </ul>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#fresh" data-menu-category="drink">Đồ uống</a></li>
+              <li><a class="dropdown-item" href="#fresh" data-menu-category="cake">Bánh ngọt</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">BLOG</a></li>
+          <li class="nav-item"><a class="nav-link" href="Gioithieu.html">GIỚI THIỆU</a></li>
+          <li class="nav-item"><a class="nav-link" href="lienHe.html">LIÊN HỆ</a></li>
+        </ul>
+        <div class="nav-actions d-flex align-items-center gap-2">
+          <button type="button" class="eatopia-booking" data-eatopia-booking aria-haspopup="dialog"><span aria-hidden="true">📅</span> Đặt bàn</button>
+          <button class="btn btn-account" id="accountBtn" type="button"><span class="avatar">NT</span> Tài khoản</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Banner: khung ảnh nghệ thuật từ bản Figma, đặt trong vùng trắng hai bên -->
+    <section class="hero-shell " aria-labelledby="heroTitle">
+      <div class="hero-frame container-fluid px-0" id="heroFrame">
+        <img class="hero-artwork active" src="./web/img/hero.webp" alt="Tô bún Việt nóng hổi" width="1158" height="559" fetchpriority="high">
+        <img class="hero-artwork" src="./web/img/anh-slide-1.png" alt="Mâm món ăn Việt phong phú" width="1158" height="559" aria-hidden="true">
+        <img class="hero-artwork" src="./web/img/S1.jpg" alt="Các món ăn Việt tươi ngon dùng kèm rau sống" width="1158" height="559" aria-hidden="true">
+        <div class="hero-copy">
+          <p class="hero-handwriting">Khám phá tinh hoa ẩm thực</p>
+          <h1 id="heroTitle">THỰC ĐƠN</h1>
+          <p class="hero-description">Mang đến hương vị Việt nguyên bản, được chế biến bằng nguyên liệu tươi ngon và tinh hoa ẩm thực ba miền.</p>
+          <span class="hero-breadcrumb">Trang chủ <i class="bi bi-chevron-right"></i> <strong>Thực đơn</strong></span>
+        </div>
+        <div class="hero-indicators" role="group" aria-label="Chọn ảnh banner">
+          <button class="hero-indicator active" type="button" aria-label="Hiện ảnh banner 1" aria-current="true"></button>
+          <button class="hero-indicator" type="button" aria-label="Hiện ảnh banner 2"></button>
+          <button class="hero-indicator" type="button" aria-label="Hiện ảnh banner 3"></button>
+        </div>
+      </div>
+      <button type="button" class="hero-arrow" id="heroArrow" aria-label="Chuyển banner tiếp theo"><i class="bi bi-chevron-right"></i></button>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu-section" data-eatopia-reveal id="menu" aria-label="Danh sách thực đơn">
+      <div class="container-xxl">
+        <div class="categories-bar" role="group" aria-label="Lọc theo danh mục">
+          <button class="category-chip active" type="button" data-category="all" aria-pressed="true">Tất cả <i class="bi bi-grid"></i></button>
+          <button class="category-chip" type="button" data-category="north" aria-pressed="false">Miền Bắc <svg class="category-food-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18c-.6 4-3.5 7.5-9 7.5s-8.4-3.5-9-7.5ZM9 21h6M7.5 9c-1-1 .7-1.8.3-3s-1-1.5-.6-2.5M11.5 9c-1-1 .7-1.8.3-3s-1-1.5-.6-2.5M14 11l5-7m-2.7 7L22 5"/></svg></button>
+          <button class="category-chip" type="button" data-category="central" aria-pressed="false">Miền Trung <svg class="category-food-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5c-2 .5-3 1.3-3 2.3 0 1.8 4 3.2 9 3.2s9-1.4 9-3.2c0-1-1-1.8-3-2.3M6 15c.3-2 1-3 2.4-3.3.2-1.5 1.2-2.5 2.6-2.5.7-1.1 2.4-1.2 3.3.1 1.1 0 2 .9 2.1 2.2 1.2.4 1.7 1.3 1.7 3.5-2 .8-4 1-6.1 1s-4-.2-6-1ZM9.6 13.3l.5-.4m2.1-1.2.6.3m1.3 1.8.5-.3"/></svg></button>
+          <button class="category-chip" type="button" data-category="south" aria-pressed="false">Miền Nam <i class="bi bi-basket"></i></button>
+          <button class="category-chip" type="button" data-category="drink" aria-pressed="false">Đồ uống <i class="bi bi-cup-straw"></i></button>
+          <button class="category-chip" type="button" data-category="cake" aria-pressed="false">Bánh ngọt <i class="bi bi-cake2"></i></button>
+        </div>
+
+        <!-- Thanh công cụ: giữ nguyên ID và data-attribute để JavaScript hoạt động như cũ -->
+        <div class="menu-tools" aria-label="Tìm kiếm và sắp xếp thực đơn">
+          <div class="menu-search-row">
+            <form id="searchForm" class="search-form" role="search" aria-label="Tìm kiếm món ăn">
+              <div class="search-field">
+                <input type="search" id="searchInput" autocomplete="off" placeholder="Tìm kiếm món ăn yêu thích..." aria-label="Nhập tên món ăn">
+                <button type="submit" aria-label="Tìm món ăn"><i class="bi bi-search"></i></button>
+              </div>
+            </form>
+          </div>
+          <div class="menu-sort-row">
+            <div class="sort-inline">
+              <label class="sort-label" for="sortSelect">Sắp xếp</label>
+              <select class="form-select sort-select" id="sortSelect" aria-label="Sắp xếp món ăn">
+                <option value="popular">Phổ biến nhất</option>
+                <option value="price-asc">Giá tăng dần</option>
+                <option value="price-desc">Giá giảm dần</option>
+                <option value="name">Tên A–Z</option>
+              </select>
+            </div>
+            <button class="cart-toolbar-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-controls="cartDrawer" aria-label="Xem giỏ hàng">
+              <span class="cart-tool-icon"><i class="bi bi-bag" aria-hidden="true"></i><span class="cart-count" id="cartCountToolbar">0</span></span>
+              <span class="cart-tool-label">Giỏ hàng</span>
+              <!-- JS cũ vẫn cập nhật ID này, không xóa xử lý nào -->
+              <span class="visually-hidden" id="cartCountBag">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-layout">
+          <aside class="menu-aside" aria-label="Khám phá thực đơn">
+            <div class="aside-label"><i class="bi bi-compass"></i> Khám phá ba miền</div>
+            <section class="region-guide" aria-labelledby="regionGuideTitle">
+              <span class="region-guide-kicker">HÀNH TRÌNH VỊ GIÁC</span>
+              <h2 id="regionGuideTitle">Mỗi miền,<br><em>một dư vị</em></h2>
+              <p class="region-guide-intro">Chọn một miền để khám phá hương vị đặc trưng.</p>
+              <div class="region-guide-list">
+                <button class="region-guide-item north" type="button" data-region-link="north">
+                  <span class="region-guide-icon"><i class="bi bi-sunrise"></i></span>
+                  <span class="region-guide-copy"><strong>Miền Bắc</strong><small>Thanh tao, tinh tế</small></span>
+                  <span class="region-guide-count"><b data-region-count="north">0</b><small>món</small></span>
+                </button>
+                <button class="region-guide-item central" type="button" data-region-link="central">
+                  <span class="region-guide-icon"><i class="bi bi-fire"></i></span>
+                  <span class="region-guide-copy"><strong>Miền Trung</strong><small>Đậm đà, nồng ấm</small></span>
+                  <span class="region-guide-count"><b data-region-count="central">0</b><small>món</small></span>
+                </button>
+                <button class="region-guide-item south" type="button" data-region-link="south">
+                  <span class="region-guide-icon"><i class="bi bi-sun"></i></span>
+                  <span class="region-guide-copy"><strong>Miền Nam</strong><small>Phóng khoáng, ngọt lành</small></span>
+                  <span class="region-guide-count"><b data-region-count="south">0</b><small>món</small></span>
+                </button>
+              </div>
+              <div class="region-guide-note"><i class="bi bi-arrow-up-right-circle"></i><span>Chạm vào miền bạn yêu thích để lọc món.</span></div>
+            </section>
+            <div class="aside-feature">
+              <img src="./web/img/ảnh 3.png" width="256" height="149" alt="Bữa ăn Việt với bát món nước truyền thống" loading="lazy">
+              <div class="aside-feature-caption"><span>GỢI Ý TỪ BẾP</span><strong>Gọi món, kể chuyện quê nhà</strong></div>
+            </div>
+            <article class="aside-recommendation" aria-labelledby="asideRecommendationTitle">
+              <div class="aside-recommendation-kicker"><span>GỢI Ý KẾT HỢP</span><i class="bi bi-stars" aria-hidden="true"></i></div>
+              <h3 id="asideRecommendationTitle">Bếp chọn cho bạn</h3>
+              <p>Một chút cay thơm của <strong>Bún Bò Huế</strong>, dịu lại cùng <strong>Trà Đào Cam Sả</strong> — cặp đôi tròn vị cho hôm nay.</p>
+              <button class="aside-recommendation-add" type="button" data-add="bun-bo">Thêm Bún Bò Huế <i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+              <a class="aside-recommendation-link" href="menu.html?category=drink#fresh">Khám phá đồ uống <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
+          </aside>
+
+          <div class="menu-main">
+            <div class="visually-hidden" aria-live="polite" id="menuLiveStatus"></div>
+            <!-- A whole 3-row page scrolls horizontally as one slider -->
+            <div id="menuSlides" class="menu-slides" tabindex="0" aria-label="Thực đơn có thể vuốt ngang để chuyển trang"></div>
+            <nav class="pager" id="menuPagination" aria-label="Phân trang món ăn"></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drinks & Cakes -->
+    <section class="fresh-section" data-eatopia-reveal id="fresh" aria-labelledby="freshTitle">
+      <div class="fresh-heading text-center">
+        <div class="container-xxl">
+          <span class="fresh-kicker">EATOPIA FRESH AND CHILL</span>
+          <h2 id="freshTitle">DRINKS &amp; CAKES</h2>
+          <p>Thức uống thanh mát, bánh ngọt dịu dàng – Trọn vẹn hương vị mỗi bữa ăn.</p>
+        </div>
+      </div>
+      <div class="container-xxl fresh-content">
+        <form id="freshSearchForm" class="search-form fresh-search-form" role="search" aria-label="Tìm trong danh mục đang chọn">
+          <div class="search-field">
+            <input type="search" id="freshSearchInput" autocomplete="off" placeholder="Tìm đồ uống..." aria-label="Tìm đồ uống" aria-controls="freshGrid">
+            <button type="submit" aria-label="Tìm trong danh mục"><i class="bi bi-search" aria-hidden="true"></i></button>
+          </div>
+        </form>
+        <div id="freshSearchStatus" class="visually-hidden" role="status"></div>
+        <div id="freshGrid" class="fresh-grid"></div>
+        <nav class="fresh-pagination" id="freshPagination" aria-label="Phân trang đồ uống và bánh ngọt"></nav>
+        <nav class="fresh-categories" aria-label="Danh mục đồ uống và bánh ngọt">
+          <a class="fresh-page-circle fresh-page-arrow" data-fresh-step="drink" aria-label="Về Đồ uống" aria-disabled="true"><span aria-hidden="true">←</span></a>
+          <a class="fresh-page-link active" href="menu.html?category=drink#fresh" data-fresh-category="drink" aria-current="page" aria-controls="freshGrid">
+            <span class="fresh-page-circle" aria-hidden="true">01</span>
+            <span class="fresh-page-label">Đồ uống</span>
+          </a>
+          <a class="fresh-page-link" href="menu.html?category=cake#fresh" data-fresh-category="cake" aria-controls="freshGrid">
+            <span class="fresh-page-circle" aria-hidden="true">02</span>
+            <span class="fresh-page-label">Bánh ngọt</span>
+          </a>
+          <a class="fresh-page-circle fresh-page-arrow" href="menu.html?category=cake#fresh" data-fresh-step="cake" aria-label="Sang Bánh ngọt"><span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Chef -->
+    <section class="chef-section" data-eatopia-reveal id="chef" aria-labelledby="chefTitle">
+      <div class="container-xxl">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-md-5 col-lg-5">
+            <div class="chef-photo-frame">
+              <img src="./web/img/bepTruongNa.jpg" width="700" height="826" alt="Ảnh đầu bếp Lena" loading="lazy">
+              <div class="chef-experience"><strong>15+</strong><span>NĂM<br>KINH NGHIỆM</span></div>
+            </div>
+          </div>
+          <div class="col-md-7 col-lg-7">
+            <div class="chef-content">
+              <p class="handwriting">Câu Chuyện Bếp Trưởng</p>
+              <h2 id="chefTitle">CHEF LENA</h2>
+              <blockquote>“Nấu ăn không chỉ là công việc, đó là cách tôi kể chuyện văn hóa Việt qua từng hương vị.”</blockquote>
+              <p>Với hơn 15 năm đứng bếp và niềm đam mê cháy bỏng với nền ẩm thực truyền thống, Chef LENA không ngừng tìm kiếm sự cân bằng hoàn hảo giữa hương vị dân dã và kỹ thuật chế biến hiện đại.</p>
+              <p>Tại Eatopia, mỗi món ăn là một tác phẩm nghệ thuật, được chăm chút tỉ mỉ từ khâu chọn nguyên liệu đến khi trình bày lên bàn tiệc, mang đến trải nghiệm khó quên cho thực khách.</p>
+              <a href="#regions" class="btn btn-ink">KHÁM PHÁ THÊM <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regions -->
+    <section class="regions-section" data-eatopia-reveal id="regions" aria-labelledby="regionsTitle">
+      <div class="container-xxl">
+        <div class="section-heading text-center">
+          <h2 id="regionsTitle"><span></span> Tinh hoa ẩm thực ba miền <span></span></h2>
+          <p>Hành trình khám phá sự đa dạng và đặc sắc của ẩm thực Việt từ Bắc đến Nam.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="region-card">
+              <img src="./web/img/region-north.webp" width="740" height="420" alt="Mâm món ăn đặc trưng miền Bắc" loading="lazy">
+              <div class="region-card-body"><h3>Ẩm thực Miền Bắc</h3><p>Thanh tao, tinh tế, đề cao hương vị nguyên bản của những nguyên liệu tự nhiên.</p><button type="button" data-region-link="north">Khám phá món Bắc <i class="bi bi-arrow-right"></i></button></div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="region-card">
+              <img src="./web/img/region-central.webp" width="740" height="420" alt="Những món đặc sản miền Trung" loading="lazy">
+              <div class="region-card-body"><h3>Ẩm thực Miền Trung</h3><p>Đậm đà, mộc mạc, giàu bản sắc với hương vị cay nồng đặc trưng.</p><button type="button" data-region-link="central">Khám phá món Trung <i class="bi bi-arrow-right"></i></button></div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="region-card">
+              <img src="./web/img/region-south.webp" width="740" height="420" alt="Mâm món ăn phong phú miền Nam" loading="lazy">
+              <div class="region-card-body"><h3>Ẩm thực Miền Nam</h3><p>Phóng khoáng, hào sảng, đa dạng và đầy sức sống.</p><button type="button" data-region-link="south">Khám phá món Nam <i class="bi bi-arrow-right"></i></button></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured dish -->
+    <section class="featured-section" data-eatopia-reveal aria-labelledby="featuredTitle">
+      <div class="container-xxl">
+        <div class="featured-banner">
+          <div class="featured-label"><span>Món nổi bật<br>hôm nay</span></div>
+          <img src="./web/img/featured.webp" width="750" height="475" alt="Bát bún bò Huế hấp dẫn" loading="lazy">
+          <div class="featured-copy">
+            <span class="featured-overline">ĐẶC BIỆT HÔM NAY</span>
+            <h2 id="featuredTitle">Bún bò Huế</h2>
+            <p>Đậm vị cố đô, một lần thưởng thức là nhớ mãi.</p>
+            <strong data-featured-price>52.800đ</strong>
+          </div>
+          <button type="button" class="btn btn-featured" data-featured-add>Khám phá ngay <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="lien-he" class="footer" aria-label="Thông tin liên hệ EATOPIA">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-md-4">
+          <h5>EATOPIA TOGETHER</h5>
+          <p>Nơi mà hương vị truyền thống hòa quyện cùng sự tinh tế trong ẩm thực hiện đại. Tại đây, chúng tôi tự hào mang đến cho quý khách những trải nghiệm ẩm thực độc đáo và đáng nhớ nhất.</p>
+        </div>
+        <div class="col-12 col-md-4">
+          <h5>ĐỊA CHỈ</h5>
+          <p class="mb-1"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> 182 Lê Duẩn, TP. Vinh, Nghệ An</p>
+          <p class="mb-1"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Hotline: <a class="text-white" href="tel:0326865593">0326865593</a></p>
+          <p class="mb-0"><i class="bi bi-envelope-fill" aria-hidden="true"></i> Email: <a class="text-white" href="mailto:lienlaplanhxinhlunglinh@gmail.com">lienlaplanhxinhlunglinh@gmail.com</a></p>
+        </div>
+        <div class="col-12 col-md-4">
+          <img src="./web/img/restaurant .jpg" alt="Nhà hàng Eatopia Together" class="footer-img">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerTitle">
+    <div class="offcanvas-header"><h2 class="offcanvas-title fs-5" id="cartDrawerTitle"><i class="bi bi-bag-check me-2"></i>Giỏ hàng của bạn</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button></div>
+    <div class="offcanvas-body d-flex flex-column"><div id="cartItems" class="cart-items flex-grow-1"></div><div class="cart-summary"><div class="d-flex justify-content-between align-items-center mb-3"><span>Tạm tính</span><strong id="cartTotal">0 đ</strong></div><button class="btn btn-checkout w-100" id="checkoutButton" type="button">Xác nhận đơn (bản demo)</button><small class="text-secondary d-block mt-2">Đây là giao diện minh họa, chưa kết nối thanh toán hoặc xử lý đơn hàng thực tế.</small></div></div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite">
+    <div id="feedbackToast" class="toast align-items-center" role="status" aria-atomic="true"><div class="d-flex"><div id="toastMessage" class="toast-body">Đã thêm vào giỏ hàng.</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng"></button></div></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="./web/java/menu-catalog.js"></script>
+<script defer src="./web/java/menu.js"></script>
+</body>
+</html>

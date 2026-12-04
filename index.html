@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eatopia - Tinh hoa ẩm thực Bắc - Trung - Nam</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Charm:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./web/css/index.css">
+  <link rel="stylesheet" href="./web/css/site-ui.css">
+  <script defer src="./web/java/site-ui.js"></script>
+</head>
+<body>
+
+  <!-- THANH THÔNG TIN -->
+  <div class="topbar">
+    <div class="container-fluid px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="topbar-social">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="mailto:nhom7@zalo.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+      </div>
+      <div class="topbar-info d-none d-md-flex gap-4">
+        <span><i class="bi bi-geo-alt"></i> TP Vinh</span>
+        <span><i class="bi bi-envelope"></i> lienlaplanhxinhlunglinh@gmail.com</span>
+        <span><i class="bi bi-telephone"></i> 0326865593</span>
+        <span><i class="bi bi-clock"></i> 07:00–22:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg main-nav sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand brand-lockup" href="index.html">
+        <span class="brand-mark"><img src="web/img/loga_eatopia_navbar.png" alt="" aria-hidden="true"></span>
+        <span class="brand-copy"><span class="brand-name">Eatopia</span><small>Ngon từ cái nhìn đầu tiên</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh" aria-label="Mở menu điều hướng">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuChinh">
+        <ul class="navbar-nav mx-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-home" aria-current="page" href="index.html"><span>TRANG CHỦ</span></a></li>
+          <li class="nav-item nav-dropdown">
+            <details class="nav-dropdown-details">
+              <summary class="nav-link">THỰC ĐƠN <i class="bi bi-chevron-down"></i></summary>
+              <ul class="nav-dropdown-menu">
+                <li class="nav-submenu">
+                  <details>
+                    <summary>Món ăn ba miền <i class="bi bi-chevron-right"></i></summary>
+                    <ul class="nav-submenu-list">
+                      <li><a href="menu.html?category=all#menu">Tất cả món ăn</a></li>
+                      <li><a href="menu.html?category=north#menu">Ẩm thực Miền Bắc</a></li>
+                      <li><a href="menu.html?category=central#menu">Ẩm thực Miền Trung</a></li>
+                      <li><a href="menu.html?category=south#menu">Ẩm thực Miền Nam</a></li>
+                    </ul>
+                  </details>
+                </li>
+                <li class="nav-dropdown-divider"></li>
+                <li><a href="menu.html?category=drink#fresh">Đồ uống</a></li>
+                <li><a href="menu.html?category=cake#fresh">Bánh ngọt</a></li>
+              </ul>
+            </details>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">BLOG</a></li>
+          <li class="nav-item"><a class="nav-link" href="Gioithieu.html">GIỚI THIỆU</a></li>
+          <li class="nav-item"><a class="nav-link" href="lienHe.html">LIÊN HỆ</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <button type="button" class="eatopia-booking" data-eatopia-booking aria-haspopup="dialog"><span aria-hidden="true">📅</span> Đặt bàn</button>
+          <a href="lienHe.html" class="btn-account" aria-label="Tài khoản">
+            <span class="account-avatar" aria-hidden="true">NT</span>
+            <span>Tài khoản</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <!-- BANNER -->
+  <section id="banner" class="carousel slide hero" data-bs-ride="carousel" aria-label="Banner giới thiệu Eatopia">
+    <div class="container-fluid p-0 carousel-inner">
+      <div class="carousel-item active hero-slide" style="background-image:url('web/img/banner1.jpg')">
+        <div class="hero-overlay">
+          <h1 class="hero-title">Eatopia</h1>
+          <p class="hero-text">Mang đến hương vị thơm ngon từ nguyên liệu tươi mới, chọn lọc kỹ càng nhất, tự hào hội tụ tinh hoa ẩm thực ba miền Bắc, Trung, Nam trên cùng một bàn tiệc.</p>
+        </div>
+      </div>
+      <div class="carousel-item hero-slide" style="background-image:url('web/img/ảnh 1.png')">
+        <div class="hero-overlay">
+          <h2 class="hero-title">Eatopia</h2>
+          <p class="hero-text">Hương vị truyền thống, không gian ấm cúng, phục vụ tận tâm.</p>
+        </div>
+      </div>
+      <div class="carousel-item hero-slide" style="background-image:url('web/img/S1.jpg')">
+        <div class="hero-overlay">
+          <h2 class="hero-title">Eatopia</h2>
+          <p class="hero-text">Mang đến hương vị thơm ngon từ nguyên liệu tươi mới, chọn lọc kỹ càng nhất, tự hào hội tụ tinh hoa ẩm thực ba miền Bắc, Trung, Nam trên cùng một bàn tiệc.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#banner" data-bs-slide="prev" aria-label="Slide trước"><span class="carousel-control-prev-icon"></span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#banner" data-bs-slide="next" aria-label="Slide tiếp theo"><span class="carousel-control-next-icon"></span></button>
+  </section>
+
+  <!-- CÂU CHUYỆN -->
+  <section id="gioi-thieu" class="story" data-eatopia-reveal>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <p class="story-sub">Câu chuyện của chúng tôi</p>
+          <h2 class="story-title">HƯƠNG VỊ VIỆT<br><span>NGUYÊN BẢN</span></h2>
+          <p class="story-text">Tại Eatopia, chúng tôi không chỉ phục vụ món ăn, chúng tôi kể câu chuyện văn hóa qua từng hương vị. Từ bát phở Bắc thanh tao, mì Quảng đậm đà miền Trung đến cơm tấm Sài Gòn dân dã. Tất cả được chế biến từ nguyên liệu tươi sạch nhất trong ngày.</p>
+          <div class="story-icons">
+            <div><span class="icon-circle"><svg class="story-icon-svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M54 8C34 8 15 12 8 27c-5 11 1 22 13 22 16 0 28-18 33-41Z" fill="currentColor"></path><path d="M9 57c7-13 18-22 35-31" fill="none" stroke="#f8d7a1" stroke-width="4" stroke-linecap="round"></path></svg></span><p>Tươi sạch</p></div>
+            <div><span class="icon-circle"><span class="campfire-icon" aria-hidden="true"><i class="bi bi-fire"></i><span class="campfire-logs"></span></span></span><p>Nóng hổi</p></div>
+            <div><span class="icon-circle"><span class="medal-icon" aria-hidden="true"><i class="bi bi-award-fill"></i><i class="bi bi-star-fill medal-star"></i></span></span><p>Đậm đà</p></div>
+          </div>
+          <a href="#thuc-don" class="btn btn-dark rounded-pill px-4">Tìm hiểu thêm</a>
+        </div>
+        <div class="col-lg-6">
+          <div class="story-photo">
+            <img src="web/img/Bun mam da nang.jpg" alt="Bún mắm Đà Nẵng">
+            <div class="badge-years"><b>10+</b><span>Năm<br>kinh nghiệm</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THỰC ĐƠN BA MIỀN -->
+  <section id="thuc-don" class="menu-section" data-eatopia-reveal>
+    <div class="container-fluid px-2 px-lg-3">
+      <h2 class="section-pill"><span>TINH HOA ẨM THỰC BẮC - TRUNG - NAM</span></h2>
+
+      <!-- Miền Bắc -->
+      <div class="region-row row g-2" id="mien-bac" data-dish-area="north">
+        <div class="col-6 col-lg-2">
+          <div class="region-card" style="background-image:url('web/img/mammienbac.png')">
+            <h3>MIỀN BẮC</h3><p>Thanh Tao<br>Vị Hải Hòa</p>
+          </div>
+        </div>
+        <div class="col-lg-10 col-12">
+          <div class="row g-2" data-home-dishes></div>
+        </div>
+      </div>
+
+      <!-- Miền Trung -->
+      <div class="region-row row g-2" id="mien-trung" data-dish-area="central">
+        <div class="col-6 col-lg-2">
+          <div class="region-card" style="background-image:url('web/img/mammientrung.png')">
+            <h3>MIỀN TRUNG</h3><p>Cầu Kì Đậm Đà</p>
+          </div>
+        </div>
+        <div class="col-lg-10 col-12">
+          <div class="row g-2" data-home-dishes></div>
+        </div>
+      </div>
+
+      <!-- Miền Nam -->
+      <div class="region-row row g-2" id="mien-nam" data-dish-area="south">
+        <div class="col-6 col-lg-2">
+          <div class="region-card" style="background-image:url('web/img/mammiennam.png')">
+            <h3>MIỀN NAM</h3><p>Ngậy Béo<br>Đa Dạng</p>
+          </div>
+        </div>
+        <div class="col-lg-10 col-12">
+          <div class="row g-2" data-home-dishes></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER ẨM THỰC VIỆT NAM -->
+  <section class="vn-banner" data-eatopia-reveal style="background-image:url('web/img/am-thuc-viet-nam_3d9f79b2a780486598f7f20dce3883b6.jpeg')">
+    <div class="container">
+      <h2>ẨM THỰC VIỆT NAM</h2>
+      <p>Nổi tiếng với sự phong phú và tinh tế, thể hiện qua kết hợp hài hòa giữa các loại thảo mộc, gia vị và nguyên liệu tươi ngon</p>
+      <a href="#gioi-thieu" class="btn btn-orange rounded-pill px-4">Xem Thêm</a>
+    </div>
+  </section>
+
+  <!-- DANH MỤC -->
+  <section class="categories" data-eatopia-reveal aria-label="Danh mục món ăn theo vùng miền">
+    <div class="container-fluid px-3">
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><a href="#thuc-don" class="cat-card" style="background-image:url('web/img/Tất cả.jpg')"><h5>TẤT CẢ</h5><span data-dish-count="all">36 Món</span></a></div>
+        <div class="col-6 col-md-3"><a href="#mien-bac" class="cat-card" style="background-image:url('web/img/phobo.jpg')"><h5>MIỀN BẮC</h5><span data-dish-count="north">10 Món</span></a></div>
+        <div class="col-6 col-md-3"><a href="#mien-trung" class="cat-card" style="background-image:url('web/img/s3bunbohue.jpg')"><h5>MIỀN TRUNG</h5><span data-dish-count="central">14 Món</span></a></div>
+        <div class="col-6 col-md-3"><a href="#mien-nam" class="cat-card" style="background-image:url('web/img/Bánh xèo miền nam.jpg')"><h5>MIỀN NAM</h5><span data-dish-count="south">12 Món</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ĐÁNH GIÁ -->
+  <section id="reviews" class="reviews" data-eatopia-reveal>
+    <div class="container">
+      <h2>KHÁCH HÀNG NÓI GÌ VỀ CHÚNG TÔI</h2>
+      <p class="reviews-sub">Cảm nhận thực tế từ những khách hàng đã trải nghiệm</p>
+      <div id="reviewCarousel" class="carousel slide review-carousel" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="false" data-bs-wrap="true" data-bs-touch="true" aria-label="Đánh giá của khách hàng">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row g-3 justify-content-center">
+              <div class="col-md-3"><div class="review-card">
+                <img src="./web/img/Lien_Designer.jpg" alt="Nhà thiết kế Liên" class="avatar">
+                <h6>Liên Designer</h6>
+                <div class="stars" aria-label="5 trên 5 sao"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p>“Bún chả Hà Nội với thịt nướng thơm lừng, bún mát lạnh và nước chấm đậm đà là một sự kết hợp hoàn hảo không thể cưỡng lại.”</p>
+              </div></div>
+              <div class="col-md-3"><div class="review-card">
+                <img src="./web/img/bepTruongNa.jpg" alt="Bếp trưởng Na" class="avatar">
+                <h6>Bếp trưởng Na</h6>
+                <div class="stars" aria-label="5 trên 5 sao"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p>“Một bát phở bò nóng hổi, nước dùng ngọt thanh kết hợp cùng bánh phở mềm và thịt bò tươi ngon thực sự là một trải nghiệm khó quên!”</p>
+              </div></div>
+              <div class="col-md-3"><div class="review-card">
+                <img src="./web/img/Bao_Famer.jpg" alt="Nông dân Bảo" class="avatar">
+                <h6>Bảo Farmer</h6>
+                <div class="stars" aria-label="5 trên 5 sao"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p>“Đồ ăn ở đây rất ngon, giá lại hợp lý. Mình rất thích không gian ám áp và sang trọng của quán  .”</p>
+              </div></div>
+              <div class="col-md-3"><div class="review-card">
+                <img src="./web/img/nganXaoSaOt.jpg" alt="Ngân Xào Sả Ốt" class="avatar">
+                <h6>Ngân Xào Sả Ốt</h6>
+                <div class="stars" aria-label="5 trên 5 sao"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p>“Món ăn được chế biến tỉ mỉ, hương vị hài hòa và nguyên liệu luôn tươi ngon. Tôi rất hài lòng!”</p>
+              </div></div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row g-3 justify-content-center">
+              <div class="col-md-3"><div class="review-card">
+                <img src="./web/img/KhachQuen_Hoang.jpg" alt="Khách quen Hoàng" class="avatar">
+                <h6>Khách quen Hoàng</h6>
+                <div class="stars" aria-label="5 trên 5 sao"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p>“Món ăn được chế biến chỉn chu, hương vị gần gũi như bữa cơm nhà. Không gian cũng rất ấm cúng!”</p>
+              </div></div>
+              <div class="col-md-3"><div class="review-card">
+                <img src="./web/img/Ut_daiGia.jpg" alt="Đại gia Út" class="avatar">
+                <h6>Đại gia Út</h6>
+                <div class="stars" aria-label="5 trên 5 sao"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p>“Nguyên liệu tươi, trình bày đẹp mắt và phục vụ thân thiện. Tôi sẽ quay lại cùng gia đình.”</p>
+              </div></div>
+              <div class="col-md-3"><div class="review-card">
+                <img src="./web/img/Luong_shipper.jpg" alt="Shipper Lương" class="avatar">
+                <h6>Shipper Lương</h6>
+                <div class="stars" aria-label="5 trên 5 sao"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p>“Quán hơi đông nhưng đồ ăn ngon, nhân viên thân thiện và nhiệt tình.”</p>
+              </div></div>
+              <div class="col-md-3"><div class="review-card">
+                <img src="./web/img/linhLungLinh.jpg" alt="Linh Lung Linh" class="avatar">
+                <h6>Linh Lung Linh</h6>
+                <div class="stars" aria-label="5 trên 5 sao"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p>“Hương vị món ăn rất đậm đà, trình bày đẹp mắt. Tôi sẽ giới thiệu quán cho bạn bè!”</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+        <div class="review-carousel-controls">
+          <button class="review-carousel-control" type="button" data-bs-target="#reviewCarousel" data-bs-slide="prev" aria-label="Đánh giá trước">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="carousel-indicators review-carousel-indicators">
+            <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Trang đánh giá 1"></button>
+            <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="1" aria-label="Trang đánh giá 2"></button>
+          </div>
+          <button class="review-carousel-control" type="button" data-bs-target="#reviewCarousel" data-bs-slide="next" aria-label="Đánh giá tiếp theo">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="lien-he" class="footer">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-md-4">
+          <h5>EATOPIA TOGETHER</h5>
+          <p>Nơi mà hương vị truyền thống hòa quyện cùng sự tinh tế trong ẩm thực hiện đại. Tại đây, chúng tôi tự hào mang đến cho quý khách những trải nghiệm ẩm thực độc đáo và đáng nhớ nhất.</p>
+        </div>
+        <div class="col-12 col-md-4">
+          <h5>ĐỊA CHỈ</h5>
+          <p class="mb-1"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> 182 Lê Duẩn, TP. Vinh, Nghệ An</p>
+          <p class="mb-1"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Hotline: <a class="text-white" href="tel:0326865593">0326865593</a></p>
+          <p class="mb-0"><i class="bi bi-envelope-fill" aria-hidden="true"></i> Email: <a class="text-white" href="mailto:lienlaplanhxinhlunglinh@gmail.com">lienlaplanhxinhlunglinh@gmail.com</a></p>
+        </div>
+        <div class="col-12 col-md-4">
+          <img src="web/img/restaurant .jpg" alt="Nhà hàng Eatopia Together" class="footer-img">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <template id="homeDishCard">
+    <div class="col-6 col-md-3">
+      <div class="dish-card">
+        <span class="dish-discount-badge"></span>
+        <div class="dish-info">
+          <h4></h4>
+          <small></small>
+          <div class="dish-buy">
+            <span class="price discounted"><strong></strong><del></del></span>
+            <a href="#lien-he" class="buy">Mua Ngay</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+  <script src="web/java/menu-catalog.js"></script>
+  <script src="web/java/index.js"></script>
+</body>
+</html>

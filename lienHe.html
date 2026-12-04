@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - Eatopia</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons & Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./web/css/lienHe.css">
+  <link rel="stylesheet" href="./web/css/site-ui.css">
+  <script defer src="./web/java/site-ui.js"></script>
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar py-2">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center">
+            <div class="top-socials d-flex gap-3">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            <div class="top-contact d-flex flex-wrap align-items-center gap-3 gap-md-4">
+                <span><i class="bi bi-geo-alt me-1"></i> TP. Vinh</span>
+                <span><i class="bi bi-envelope me-1"></i> lienlaplanhxinhlunglinh@gmail.com</span>
+                <span><i class="bi bi-telephone me-1"></i> 0326865593</span>
+                <span><i class="bi bi-clock me-1"></i> 07:00–22:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar navbar-expand-lg main-navbar sticky-top">
+        <div class="container">
+            <!-- Brand Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <div class="logo-circle"><img src="./web/img/loga_eatopia_navbar.png" alt="Eatopia"></div>
+                <div class="brand-text">
+                    <span class="brand-title">Eatopia</span>
+                    <span class="brand-subtitle">Ngon từ cái nhìn đầu tiên</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#eatopiaNavbar" aria-controls="eatopiaNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="eatopiaNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">TRANG CHỦ</a>
+                    </li>
+                    <!-- Menu phân cấp (Multi-level Dropdown) -->
+                    <li class="nav-item dropdown">
+                        <details class="nav-dropdown">
+                            <summary class="nav-link">THỰC ĐƠN <i class="bi bi-chevron-down"></i></summary>
+                            <ul class="nav-dropdown-menu">
+                                <li class="nav-submenu">
+                                    <details>
+                                        <summary>Món ăn ba miền <i class="bi bi-chevron-right"></i></summary>
+                                        <ul class="nav-submenu-list">
+                                            <li><a href="menu.html?category=all#menu">Tất cả món ăn</a></li>
+                                            <li><a href="menu.html?category=north#menu">Ẩm thực Miền Bắc</a></li>
+                                            <li><a href="menu.html?category=central#menu">Ẩm thực Miền Trung</a></li>
+                                            <li><a href="menu.html?category=south#menu">Ẩm thực Miền Nam</a></li>
+                                        </ul>
+                                    </details>
+                                </li>
+                                <li class="nav-dropdown-divider"></li>
+                                <li><a href="menu.html?category=drink#fresh">Đồ uống</a></li>
+                                <li><a href="menu.html?category=cake#fresh">Bánh ngọt</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blog.html">BLOG</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Gioithieu.html">GIỚI THIỆU</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="lienHe.html">LIÊN HỆ</a>
+                    </li>
+                </ul>
+
+                <!-- Action Buttons -->
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" class="eatopia-booking" data-eatopia-booking aria-haspopup="dialog"><span aria-hidden="true">📅</span> Đặt bàn</button>
+                    <a href="lienHe.html" class="btn-account d-flex align-items-center gap-2 text-decoration-none">
+                        <span class="avatar-badge">NT</span>
+                        <span class="account-label">Tài khoản</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+    <!-- Hero Banner -->
+    <section class="hero-section">
+        <div class="container-fluid p-0">
+            <div class="hero-banner d-flex flex-column justify-content-center align-items-center text-center">
+                <div class="hero-overlay"></div>
+                <div class="hero-content position-relative z-1">
+                    <span class="hero-kicker">EATOPIA TOGETHER</span>
+                    <h1 class="hero-title mb-3">Liên hệ</h1>
+                    <p class="hero-intro">Chúng tôi luôn sẵn lòng lắng nghe và chào đón bạn.</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb custom-breadcrumb mb-0 justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Liên hệ</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-form-section py-5" data-eatopia-reveal>
+        <div class="container">
+            <div class="row g-4 g-xl-5 contact-layout mx-auto">
+                <div class="col-lg-7">
+                    <div class="form-wrapper h-100">
+                        <span class="section-eyebrow">KẾT NỐI CÙNG EATOPIA</span>
+                        <h2 class="section-heading mb-2">Chúng tôi luôn lắng nghe</h2>
+                        <p class="section-subtext mb-4">Điền thông tin bên dưới để xem phản hồi trên trang. Để liên hệ trực tiếp với Eatopia, vui lòng gọi hotline.</p>
+
+                        <form action="#" method="POST" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="fullName" class="form-label">Họ và tên</label>
+                                    <input type="text" class="form-control custom-input" id="fullName" placeholder="Nhập tên của bạn" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="emailAddress" class="form-label">Email</label>
+                                    <input type="email" class="form-control custom-input" id="emailAddress" placeholder="example@gmail.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="subject" class="form-label">Tiêu đề</label>
+                                    <input type="text" class="form-control custom-input" id="subject" placeholder="Bạn cần hỗ trợ về vấn đề gì?" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Lời nhắn</label>
+                                    <textarea class="form-control custom-input" id="message" rows="4" placeholder="Chia sẻ với chúng tôi nhé..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-submit-msg">
+                                        GỬI LỜI NHẮN <i class="bi bi-arrow-up-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="dark-info-section info-wrapper h-100">
+                        <span class="info-kicker">RẤT HÂN HẠNH ĐƯỢC ĐÓN BẠN</span>
+                        <h3 class="info-heading mb-2">Thông tin liên hệ</h3>
+                        <p class="info-subtext mb-4">Ghé thăm Eatopia và thưởng thức hương vị ẩm thực ba miền.</p>
+
+                        <div class="contact-details-list d-flex flex-column gap-4 mb-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="info-icon-box">
+                                    <i class="bi bi-geo-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Địa chỉ</div>
+                                    <div class="info-value">182 Lê Duẩn, TP. Vinh, Nghệ An</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="info-icon-box">
+                                    <i class="bi bi-telephone"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Hotline</div>
+                                    <a class="info-value info-link" href="tel:0326865593">0326 865 593</a>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="info-icon-box">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Email</div>
+                                    <a class="info-value info-link" href="mailto:lienlaplanhxinhlunglinh@gmail.com">lienlaplanhxinhlunglinh@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="dark-divider my-4">
+
+                        <div class="opening-hours mb-4">
+                            <div class="d-flex align-items-center gap-2 mb-3 text-white fw-medium">
+                                <i class="bi bi-clock text-orange"></i>
+                                <span>Giờ mở cửa</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2 hours-row">
+                                <span class="days-text">Thứ 2 - Thứ 6</span>
+                                <span class="time-text">07:00–22:00</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center hours-row">
+                                <span class="days-text">Thứ 7 - Chủ nhật</span>
+                                <span class="time-text">07:30–22:30</span>
+                            </div>
+                        </div>
+
+                        <div class="dark-socials d-flex gap-2 pt-2">
+                            <a href="#" class="social-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="social-circle" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="social-circle" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map Section -->
+    <section class="map-section" data-eatopia-reveal>
+        <div class="container map-heading">
+            <span class="section-eyebrow">ĐƯỜNG ĐẾN EATOPIA</span>
+            <h2 class="section-heading mb-0">Hẹn gặp bạn tại TP. Vinh</h2>
+        </div>
+        <div class="map-container container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.110234829275!2d105.69317477596682!3d18.659048664929785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3139cddf0bf20f23%3A0x86154b56a284fa6d!2zMTgyIEzDqiBEdeG6qW4sIELhur9uIFRo4buneSwgVGjDoG5oIHBo4buRIFZpbmgsIE5naOG7hyBBbiwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" 
+                width="100%" 
+                height="420" 
+                style="border:0; display:block;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Bản đồ Eatopia 182 Lê Duẩn, TP. Vinh">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section py-5" data-eatopia-reveal>
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="faq-title mb-2">Câu hỏi thường gặp</h2>
+                <p class="faq-subtitle">Giải đáp nhanh những thắc mắc của bạn về Eatopia</p>
+            </div>
+
+            <div class="row g-4 faq-grid mx-auto">
+                <!-- Card 1 -->
+                <div class="col-md-6">
+                    <div class="faq-card h-100 d-flex align-items-start gap-3">
+                        <div class="faq-icon-box">
+                            <i class="bi bi-car-front-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="faq-card-title">Chỗ đậu xe ô tô?</h5>
+                            <p class="faq-card-text mb-0">Nhà hàng có bãi đỗ xe ô tô rộng rãi phía trước, có bảo vệ trông coi 24/7 hoàn toàn miễn phí.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6">
+                    <div class="faq-card h-100 d-flex align-items-start gap-3">
+                        <div class="faq-icon-box">
+                            <i class="bi bi-calendar2-week-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="faq-card-title">Cần đặt bàn trước không?</h5>
+                            <p class="faq-card-text mb-0">Vào cuối tuần hoặc dịp lễ, bạn nên đặt bàn trước qua Hotline 0326 865 593 để được phục vụ tốt nhất.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6">
+                    <div class="faq-card h-100 d-flex align-items-start gap-3">
+                        <div class="faq-icon-box">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <div>
+                            <h5 class="faq-card-title">Có món ăn chay không?</h5>
+                            <p class="faq-card-text mb-0">Eatopia phục vụ đa dạng các món chay thanh đạm, chế biến từ rau củ sạch tươi ngon mỗi ngày.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-md-6">
+                    <div class="faq-card h-100 d-flex align-items-start gap-3">
+                        <div class="faq-icon-box">
+                            <i class="bi bi-gift-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="faq-card-title">Ưu đãi tiệc sinh nhật?</h5>
+                            <p class="faq-card-text mb-0">Tặng gói trang trí cơ bản và giảm 10% tổng hóa đơn cho nhóm tiệc sinh nhật từ 10 người trở lên.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="lien-he" class="footer">
+        <div class="container">
+            <div class="row g-3 align-items-center">
+                <div class="col-12 col-md-4">
+                    <h5>EATOPIA TOGETHER</h5>
+                    <p>Nơi mà hương vị truyền thống hòa quyện cùng sự tinh tế trong ẩm thực hiện đại. Tại đây, chúng tôi tự hào mang đến cho quý khách những trải nghiệm ẩm thực độc đáo và đáng nhớ nhất.</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h5>ĐỊA CHỈ</h5>
+                    <p class="mb-1"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> 182 Lê Duẩn, TP. Vinh, Nghệ An</p>
+                    <p class="mb-1"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Hotline: <a class="text-white" href="tel:0326865593">0326865593</a></p>
+                    <p class="mb-0"><i class="bi bi-envelope-fill" aria-hidden="true"></i> Email: <a class="text-white" href="mailto:lienlaplanhxinhlunglinh@gmail.com">lienlaplanhxinhlunglinh@gmail.com</a></p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <img src="./web/img/restaurant .jpg" alt="Nhà hàng Eatopia Together" class="footer-img">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS cho trang Liên hệ -->
+    <script src="./web/java/lienHe.js"></script>
+</body>
+</html>
