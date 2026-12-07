@@ -98,6 +98,34 @@ let category = 'all', freshCategory = 'drink', menuPage = 0, currentMenuPageCoun
 let menuAutoplayTimer;
 let cart = readCart();
 
+document.body.insertAdjacentHTML('beforeend', `
+  <dialog class="eatopia-order-dialog" id="menuOrderDialog" aria-labelledby="menuOrderTitle">
+    <div class="eatopia-dialog-header">
+      <h2 id="menuOrderTitle">Chọn món và số lượng</h2>
+      <form method="dialog"><button class="eatopia-dialog-close" type="submit" aria-label="Đóng">×</button></form>
+    </div>
+    <form class="eatopia-dialog-body" id="menuOrderForm">
+      <label for="menuOrderDish">Món ăn</label>
+      <select id="menuOrderDish" name="dish" required></select>
+      <label for="menuOrderQuantity">Số lượng</label>
+      <input id="menuOrderQuantity" name="quantity" type="number" min="1" max="99" value="1" required>
+      <p class="eatopia-order-status" id="menuOrderStatus" role="status" aria-live="polite"></p>
+      <button type="submit" class="eatopia-booking">Thêm vào giỏ hàng</button>
+    </form>
+  </dialog>`);
+
+const orderDialog = document.getElementById('menuOrderDialog');
+const orderForm = document.getElementById('menuOrderForm');
+const orderDish = document.getElementById('menuOrderDish');
+const orderQuantity = document.getElementById('menuOrderQuantity');
+const orderStatus = document.getElementById('menuOrderStatus');
+allItems.forEach(item => {
+  const option = document.createElement('option');
+  option.value = item.id;
+  option.textContent = `${item.name} — ${priceText(item.price)}`;
+  orderDish.appendChild(option);
+});
+
 document.querySelectorAll('[data-region-count]').forEach(count => {
   count.textContent = menuItems.filter(item => item.area === count.dataset.regionCount).length;
 });
@@ -109,7 +137,7 @@ function foodCard(item) {
     <div class="food-card-content">
       <h3>${escapeHtml(item.name)}</h3>
       <p>${escapeHtml(item.region)}</p>
-      <div class="food-card-bottom"><span class="food-price${item.originalPrice ? ' discounted' : ''}">${item.originalPrice ? `<strong>${priceText(item.price)}</strong><del>${priceText(item.originalPrice)}</del>` : priceText(item.price)}</span><button class="food-buy" type="button" data-add="${item.id}" aria-label="Thêm ${escapeHtml(item.name)} vào giỏ hàng">Mua ngay</button></div>
+      <div class="food-card-bottom"><span class="food-price${item.originalPrice ? ' discounted' : ''}">${item.originalPrice ? `<strong>${priceText(item.price)}</strong><del>${priceText(item.originalPrice)}</del>` : priceText(item.price)}</span><button class="food-buy" type="button" data-order-dish="${item.id}" aria-label="Chọn số lượng ${escapeHtml(item.name)}">Mua ngay</button></div>
     </div>
   </article>`;
 }
@@ -289,10 +317,14 @@ function toast(message) {
   document.getElementById('toastMessage').textContent = message;
   if (window.bootstrap) window.bootstrap.Toast.getOrCreateInstance(document.getElementById('feedbackToast'),{delay:2600}).show();
 }
-function addToCart(id) {
+function addToCart(id, quantity = 1) {
   const item = allItems.get(id);
   if (!item) return;
-  cart[id] = Math.min((cart[id]||0)+1,99);
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99 || (cart[id] || 0) + quantity > 99) {
+    toast('Mỗi món chỉ có thể đặt tối đa 99 phần.');
+    return;
+  }
+  cart[id] = (cart[id] || 0) + quantity;
   saveCart(); renderCart(); toast(`Đã thêm ${item.name} vào giỏ hàng.`);
 }
 function updateQty(id, delta) {
@@ -358,8 +390,16 @@ sortSelect.addEventListener('change', () => {
 });
 
 document.addEventListener('click', event => {
-  const add=event.target.closest('[data-add]');
-  if (add) { addToCart(add.dataset.add); return; }
+  const order=event.target.closest('[data-order-dish]');
+  if (order) {
+    orderDish.value = order.dataset.orderDish;
+    orderQuantity.value = '1';
+    orderQuantity.setCustomValidity('');
+    orderStatus.textContent = '';
+    orderDialog.showModal();
+    orderQuantity.focus();
+    return;
+  }
   const pager=event.target.closest('[data-pager]');
   if (pager) {
     const page=Number(pager.dataset.page);
@@ -383,6 +423,27 @@ document.addEventListener('click', event => {
   const featured=event.target.closest('[data-featured-add]');
   if (featured) {addToCart('bun-bo');window.bootstrap?.Offcanvas.getOrCreateInstance(document.getElementById('cartDrawer')).show();}
 });
+
+orderForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const id = orderDish.value;
+  const quantity = orderQuantity.valueAsNumber;
+  const nextQuantity = (cart[id] || 0) + quantity;
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99 || nextQuantity > 99) {
+    orderQuantity.setCustomValidity(
+      nextQuantity > 99
+        ? 'Mỗi món chỉ có thể đặt tối đa 99 phần.'
+        : 'Vui lòng chọn số lượng từ 1 đến 99.',
+    );
+    orderQuantity.reportValidity();
+    return;
+  }
+  orderQuantity.setCustomValidity('');
+  addToCart(id, quantity);
+  orderStatus.textContent = `Đã thêm ${quantity} phần ${allItems.get(id).name} vào giỏ hàng.`;
+  orderQuantity.value = '1';
+});
+orderQuantity.addEventListener('input', () => orderQuantity.setCustomValidity(''));
 
 document.getElementById('accountBtn').addEventListener('click',()=>toast('Mục tài khoản đang ở chế độ giao diện mẫu.'));
 document.getElementById('checkoutButton').addEventListener('click',()=>toast('Đây là trang demo, chưa kết nối thanh toán thực tế.'));

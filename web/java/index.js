@@ -80,6 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const badge = card.querySelector(".dish-discount-badge");
       badge.setAttribute("aria-label", `Giảm giá ${item.discountPercent}`);
       badge.textContent = `-${item.discountPercent}`;
+      const orderButton = card.querySelector(".buy");
+      orderButton.dataset.orderDish = item.id;
+      orderButton.setAttribute("aria-label", `Chọn số lượng ${item.name}`);
       return card;
     });
     if (!dishes.length) return;

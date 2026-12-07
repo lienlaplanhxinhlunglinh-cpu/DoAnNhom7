@@ -742,9 +742,11 @@ a {
 .buy {
   min-width: 0;
   min-height: 32px;
+  border: 0;
   background: var(--orange);
   color: #fff;
   border-radius: 4px;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   padding: 7px 12px;
@@ -752,6 +754,7 @@ a {
   align-items: center;
   justify-content: center;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .buy:hover,
