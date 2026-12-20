@@ -41,7 +41,7 @@ const photoMap = {
   'banh-troi-nuoc':'web/img/banh-troi-nuoc.jpg'
 };
 
-const imageFor = photo => `./${photoMap[photo] || 'web/img/Tất cả.jpg'}`;
+const imageFor = photo => `./${photoMap[photo] || 'web/img/tat-ca.jpg'}`;
 const freshBase = [
   ['matcha-latte', 'Matcha Latte', 'Đồ uống', 40000, 'drink-1', 'drink'],
   ['tra-dao-cam-sa', 'Trà Đào Cam Sả', 'Đồ uống', 35000, 'drink-2', 'drink'],
